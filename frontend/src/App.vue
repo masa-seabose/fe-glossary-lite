@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import './glossary-pop.css'
 import { filterIndexTerms, indexGroups, type IndexGroup } from './index-utils'
 
 interface Term {
@@ -162,7 +163,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', closeOutside))
 
     <main ref="transcript" class="transcript" aria-label="検索履歴" :aria-busy="busy">
       <div class="conversation">
-        <div v-if="!exchanges.length" class="empty-state"><span class="empty-symbol" aria-hidden="true">Aa</span><h1>調べたい用語は何ですか？</h1></div>
+        <div v-if="!exchanges.length" class="empty-state"><svg class="notebook-art" viewBox="0 0 164 144" fill="none" aria-hidden="true"><path d="M130 13v18M121 22h18" stroke="#2955ce" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="110" r="6" fill="#ff927e" stroke="#24334b" stroke-width="2"/><rect x="42" y="26" width="91" height="108" rx="8" transform="rotate(9 42 26)" fill="#8fd3bf" stroke="#24334b" stroke-width="2.5"/><rect x="28" y="19" width="91" height="108" rx="8" transform="rotate(-7 28 19)" fill="#ffd667" stroke="#24334b" stroke-width="2.5"/><path d="M44 19L56 124" stroke="#24334b" stroke-width="2"/><path d="M33 37l13-2M35 55l13-2M37 73l13-2M39 91l13-2M41 109l13-2" stroke="#24334b" stroke-width="3" stroke-linecap="round"/><rect x="57" y="38" width="47" height="39" rx="4" transform="rotate(-7 57 38)" fill="#fffdf7" stroke="#24334b" stroke-width="2"/><text x="68" y="64" transform="rotate(-7 68 64)" fill="#24334b" font-size="22" font-family="sans-serif" font-weight="800">FE</text><path d="M65 92l37-5M67 102l25-3" stroke="#24334b" stroke-width="2.5" stroke-linecap="round"/><path d="M127 91l7 12 14 3-10 10 1 14-12-7-13 5 3-14-8-11 14-1z" fill="#ff927e" stroke="#24334b" stroke-width="2" stroke-linejoin="round"/></svg><h1>調べたい用語は何ですか？</h1></div>
         <article v-for="exchange in exchanges" :key="exchange.id" class="exchange">
           <div class="question"><span class="sr-only">あなたの検索：</span><p>{{ exchange.query }}</p><span v-if="exchange.category" class="question-category">{{ exchange.category }}</span></div>
           <section class="answer" aria-label="用語集の検索結果">
