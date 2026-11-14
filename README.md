@@ -2,6 +2,10 @@
 
 Laravel API、Vue + TypeScriptのフロント、Pythonの意味検索サービスを分けたローカル開発用のベースです。LLMおよび外部生成AI APIは使いません。
 
+## 3方式検索の試験ブランチ
+
+`experiment/triple-hybrid-search` ではRuri・BM25・公式SoftMatcha 2の順位を統合して比較できます。`start-hybrid.ps1` で起動し、管理画面の「検索比較」を開いてください。通常検索の方式は管理画面の「検索設定」で切り替えます。詳細・検証結果・制約は [3方式検索の手順](docs/triple-hybrid-search.md) に記載しています。
+
 ## このPCでの起動・停止
 
 Docker Desktopを起動した状態で、プロジェクト直下のPowerShellから実行します。必要なパッケージとモデルはこのPCに導入済みです。

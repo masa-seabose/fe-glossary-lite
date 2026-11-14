@@ -1,0 +1,59 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Term;
+use App\Models\User;
+use Database\Seeders\TermSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
+
+class TripleSearchTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(TermSeeder::class);
+        config(['search.semantic_enabled' => true, 'search.strategy' => 'triple', 'search.include_drafts' => false]);
+    }
+
+    private function response(bool $degraded = false): array
+    {
+        return ['results' => [
+            ['id' => 'register', 'score' => .048, 'sources' => ['ruri', 'bm25', 'softmatcha2'], 'source_scores' => ['ruri' => .9, 'bm25' => 2, 'softmatcha2' => .95]],
+            ['id' => 'cpu', 'score' => .01, 'sources' => ['bm25']],
+        ], 'engines' => ['ruri' => ['status' => 'ok'], 'bm25' => ['status' => 'ok'], 'softmatcha2' => ['status' => $degraded ? 'unavailable' : 'ok']], 'degraded' => $degraded];
+    }
+
+    public function test_public_search_keeps_hidden_terms_out_and_preserves_exact_lookup(): void
+    {
+        Term::where('slug', 'register')->update(['status' => 'published', 'review_status' => 'approved']);
+        Http::fake(['*/search/triple' => Http::response($this->response())]);
+        $this->postJson('/api/search', ['query' => '高速な一時記憶場所'])->assertOk()->assertJsonPath('mode', 'triple')
+            ->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', 'register');
+        Http::assertSent(fn ($request) => count($request['documents']) === 1 && $request['documents'][0]['id'] === 'register');
+        $this->postJson('/api/search', ['query' => 'レジスタ'])->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.match', 'exact');
+        Http::assertSentCount(1);
+    }
+
+    public function test_private_comparison_requires_admin_and_can_evaluate_drafts(): void
+    {
+        $this->postJson('/api/admin/search-comparison', ['query' => '一時記憶場所'])->assertUnauthorized();
+        $admin = User::forceCreate(['name' => '管理者', 'email' => 'experiment@example.test', 'password' => 'TestPassword1234', 'is_admin' => true]);
+        Http::fake(['*/search/triple' => Http::response($this->response()), '*/search' => Http::response(['results' => [['id' => 'register', 'score' => .9]]])]);
+        $this->actingAs($admin)->postJson('/api/admin/search-comparison', ['query' => '一時記憶場所'])->assertOk()
+            ->assertJsonPath('baseline.data.0.slug', 'register')->assertJsonPath('triple.data.0.slug', 'register');
+        $this->postJson('/api/search', ['query' => '一時記憶場所'])->assertJsonCount(0, 'data');
+    }
+
+    public function test_partial_service_failure_is_visible(): void
+    {
+        config(['search.include_drafts' => true]);
+        Http::fake(['*/search/triple' => Http::response($this->response(true))]);
+        $this->postJson('/api/search', ['query' => '一時記憶場所'])->assertOk()
+            ->assertJsonPath('mode', 'partial-hybrid')->assertJsonPath('warning', fn ($value) => is_string($value));
+    }
+}

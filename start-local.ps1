@@ -66,7 +66,7 @@ $warmupBytes = [System.Text.Encoding]::UTF8.GetBytes($warmupJson)
 Invoke-RestMethod -Uri 'http://127.0.0.1:8001/search' -Method Post -ContentType 'application/json; charset=utf-8' -Body $warmupBytes -TimeoutSec 120 | Out-Null
 $requestBody = [System.Text.Encoding]::UTF8.GetBytes('{"query":"プロセッサ内部の高速な記憶場所"}')
 $warmup = Invoke-RestMethod -Uri 'http://127.0.0.1:18080/api/search' -Method Post -ContentType 'application/json; charset=utf-8' -Body $requestBody -TimeoutSec 30
-if ($warmup.warning -or ($warmup.mode -ne 'hybrid' -and $warmup.data.Count -gt 0)) { throw '意味検索を利用できません。.local内のログとbackend/.envを確認してください。' }
+if ($warmup.warning -or (@('hybrid', 'triple', 'partial-hybrid') -notcontains $warmup.mode -and $warmup.data.Count -gt 0)) { throw '意味検索を利用できません。.local内のログとbackend/.envを確認してください。' }
 
 if (-not (Test-Port 5173)) {
     Start-ServiceProcess 'frontend' (Get-Command node).Source @('node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5173', '--strictPort') (Join-Path $PSScriptRoot 'frontend')

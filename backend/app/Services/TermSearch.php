@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\Log;
 
 class TermSearch
 {
-    public function search(string $query, ?string $category = null): array
+    public function search(string $query, ?string $category = null, ?string $strategy = null, bool $includeDrafts = false): array
     {
-        $terms = Term::query()->with(['relatedTerms' => fn ($q) => $q->when(!config('search.include_drafts'), fn ($q) => $q->where('status', 'published'))->orderBy('reading')])->when($category, fn ($q) => $q->where('category', $category))->when(!config('search.include_drafts'), fn ($q) => $q->where('status', 'published'))->get();
+        $includeDrafts = $includeDrafts || config('search.include_drafts');
+        $strategy = $strategy ?? app(SearchSettings::class)->strategy();
+        $terms = Term::query()->with(['relatedTerms' => fn ($q) => $q->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->orderBy('reading')])
+            ->when($category, fn ($q) => $q->where('category', $category))
+            ->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->get();
         $normalize = fn (string $value) => mb_strtolower(mb_convert_kana(trim($value), 'asKV', 'UTF-8'));
         $needle = $normalize($query);
         $ranked = [];
@@ -31,22 +35,49 @@ class TermSearch
                 $ranked[$term->slug] = ['term' => $term, 'rank' => $score, 'match' => $exact ? 'exact' : 'keyword'];
             }
         }
-        // A precise dictionary lookup should not be expanded by semantic suggestions.
         $exactMatches = array_filter($ranked, fn ($hit) => $hit['match'] === 'exact');
         if ($exactMatches) {
             $ranked = $exactMatches;
         }
         $mode = 'keyword';
         $warning = null;
-        if (!$exactMatches && config('search.semantic_enabled') && $terms->isNotEmpty()) {
+        $engines = [];
+        $tripleComplete = false;
+        $documents = $terms->map(fn ($term) => [
+            'id' => $term->slug,
+            'text' => implode(' ', [$term->name, $term->english, implode(' ', $term->aliases), $term->description, implode(' ', $term->keywords)]),
+        ])->values()->all();
+        $baseUrl = rtrim(config('search.semantic_url'), '/');
+        if (!$exactMatches && $strategy === 'triple' && config('search.semantic_enabled') && $terms->isNotEmpty()) {
             try {
-                $documents = $terms->map(fn ($term) => [
-                    'id' => $term->slug,
-                    'text' => implode(' ', [$term->name, $term->english, implode(' ', $term->aliases), $term->description, implode(' ', $term->keywords)]),
-                ])->values()->all();
-                $response = Http::connectTimeout(2)->timeout(20)->post(rtrim(config('search.semantic_url'), '/').'/search', [
-                    'query' => $query, 'documents' => $documents,
-                ])->throw()->json();
+                $response = Http::connectTimeout(2)->timeout(18)->post($baseUrl.'/search/triple', ['query' => $query, 'documents' => $documents])->throw()->json();
+                if (!is_array($response['results'] ?? null) || !is_array($response['engines'] ?? null)) {
+                    throw new \UnexpectedValueException('Invalid triple search response');
+                }
+                $tripleRanked = [];
+                foreach ($response['results'] as $hit) {
+                    if (!is_string($hit['id'] ?? null) || !is_numeric($hit['score'] ?? null) || !is_finite((float) $hit['score'])) {
+                        throw new \UnexpectedValueException('Invalid triple result');
+                    }
+                    $term = $terms->firstWhere('slug', $hit['id']);
+                    if ($term) {
+                        $tripleRanked[$term->slug] = ['term' => $term, 'rank' => (float) $hit['score'], 'match' => 'semantic',
+                            'sources' => $hit['sources'] ?? [], 'source_scores' => $hit['source_scores'] ?? []];
+                    }
+                }
+                $ranked = $tripleRanked;
+                $engines = $response['engines'];
+                $mode = ($response['degraded'] ?? true) ? 'partial-hybrid' : 'triple';
+                $warning = ($response['degraded'] ?? true) ? '一部の検索方式を利用できないため、利用可能な検索結果を表示しています。' : null;
+                $tripleComplete = true;
+            } catch (\Throwable $e) {
+                Log::warning('Triple search unavailable', ['exception' => get_class($e)]);
+                $warning = '試験中の検索方式を利用できないため、従来の検索方式で表示しています。';
+            }
+        }
+        if (!$exactMatches && !$tripleComplete && config('search.semantic_enabled') && $terms->isNotEmpty()) {
+            try {
+                $response = Http::connectTimeout(2)->timeout($strategy === 'triple' ? 5 : 20)->post($baseUrl.'/search', ['query' => $query, 'documents' => $documents])->throw()->json();
                 if (!is_array($response['results'] ?? null)) {
                     throw new \UnexpectedValueException('Invalid semantic response');
                 }
@@ -71,8 +102,10 @@ class TermSearch
         $results = collect($ranked)->sortByDesc('rank')->take(10)->values()->map(fn ($hit) => [
             ...$hit['term']->only(['slug', 'name', 'reading', 'english', 'category', 'description', 'status']),
             'match' => $hit['match'],
+            'sources' => $hit['sources'] ?? [$hit['match']],
+            'source_scores' => $hit['source_scores'] ?? [],
             'related_terms' => $hit['term']->relatedTerms->map(fn ($term) => $term->only(['slug', 'name']))->values()->all(),
         ])->all();
-        return ['query' => $query, 'mode' => $mode, 'warning' => $warning, 'data' => $results];
+        return ['query' => $query, 'mode' => $mode, 'warning' => $warning, 'engines' => $engines, 'data' => $results];
     }
 }

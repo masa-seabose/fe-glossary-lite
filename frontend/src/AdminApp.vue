@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import SearchLab from './SearchLab.vue'
+import SearchSettingsPanel from './SearchSettingsPanel.vue'
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 type Review = 'draft' | 'in_review' | 'approved'
 type Publication = 'draft' | 'published'
@@ -29,6 +31,8 @@ const version = ref('')
 const reviewedAt = ref<string | null>(null)
 const relatedQuery = ref('')
 const showPassword = ref(false)
+const showSearchLab = ref(false)
+const showSearchSettings = ref(false)
 const password = reactive({current_password: '', password: '', password_confirmation: ''})
 const reviewLabels = {draft: '未校閲', in_review: '校閲中', approved: '校閲済み'}
 function newForm(): Form {
@@ -131,7 +135,7 @@ onUnmounted(() => window.removeEventListener('beforeunload', beforeUnload))
 
 <template>
   <div class="admin-app">
-    <header class="admin-header"><h1>用語集 管理画面</h1><div><a href="/" @click="!allowLeave() && $event.preventDefault()">用語帳へ</a><template v-if="user"><span>{{ user.name }}</span><button :disabled="saving" @click="showPassword = !showPassword">パスワード変更</button><button :disabled="saving" @click="logout">ログアウト</button></template></div></header>
+    <header class="admin-header"><h1>用語集 管理画面</h1><div><a href="/" @click="!allowLeave() && $event.preventDefault()">用語帳へ</a><template v-if="user"><span>{{ user.name }}</span><button @click="showSearchSettings = !showSearchSettings">検索設定</button><button @click="showSearchLab = !showSearchLab">検索比較</button><button :disabled="saving" @click="showPassword = !showPassword">パスワード変更</button><button :disabled="saving" @click="logout">ログアウト</button></template></div></header>
     <main class="admin-main">
       <p v-if="booting" role="status">ログイン状態を確認しています…</p>
       <p v-if="error" class="admin-error" role="alert">{{ error }}</p>
@@ -139,6 +143,8 @@ onUnmounted(() => window.removeEventListener('beforeunload', beforeUnload))
       <form v-if="!booting && !user" class="admin-login admin-box" @submit.prevent="loginAdmin"><h2>管理者ログイン</h2><label>メールアドレス<input v-model="login.email" type="email" autocomplete="username" required maxlength="255"></label><label>パスワード<input v-model="login.password" type="password" autocomplete="current-password" required maxlength="255"></label><button class="admin-primary" :disabled="authenticating || !csrf">{{ authenticating ? 'ログイン中…' : 'ログイン' }}</button><button v-if="!csrf" type="button" @click="bootstrap">再接続</button></form>
       <template v-if="!booting && user">
         <form v-if="showPassword" class="admin-box admin-password" @submit.prevent="changePassword"><h2>パスワード変更</h2><label>現在のパスワード<input v-model="password.current_password" type="password" autocomplete="current-password" required></label><label>新しいパスワード（英字・数字を含む12文字以上）<input v-model="password.password" type="password" autocomplete="new-password" minlength="12" required></label><label>新しいパスワードの確認<input v-model="password.password_confirmation" type="password" autocomplete="new-password" minlength="12" required></label><button class="admin-primary" :disabled="saving">変更する</button></form>
+        <SearchSettingsPanel v-if="showSearchSettings" :csrf-token="csrf" @session-expired="bootstrap" />
+        <SearchLab v-if="showSearchLab" :csrf-token="csrf" :categories="[...new Set(options.map(term => term.category))]" @select="selectTerm" @session-expired="bootstrap" />
         <div class="admin-workspace">
           <aside class="admin-box admin-list"><div class="admin-list-heading"><h2>用語一覧 <small>{{ total }}件</small></h2><button :disabled="saving" @click="createTerm">新規登録</button></div><form class="admin-filters" @submit.prevent="filterList()"><label>用語名・読み・英語名<input v-model="filters.q" maxlength="100" placeholder="用語を探す"></label><div class="admin-two"><label>校閲<select v-model="filters.review_status"><option value="">すべて</option><option value="draft">未校閲</option><option value="in_review">校閲中</option><option value="approved">校閲済み</option></select></label><label>公開<select v-model="filters.status"><option value="">すべて</option><option value="draft">非公開</option><option value="published">公開</option></select></label></div><button :disabled="loading">絞り込む</button></form><p v-if="loading" role="status">読み込み中…</p><div class="admin-table-wrap" role="region" aria-label="用語一覧表" tabindex="0"><table class="admin-terms-table"><caption class="sr-only">用語名・分野・関連用語数・校閲状態・公開状態</caption><thead><tr><th scope="col">用語名</th><th scope="col">分野</th><th scope="col">関連用語数</th><th scope="col">校閲状態</th><th scope="col">公開状態</th></tr></thead><tbody><tr v-for="term in terms" :key="term.slug" :class="{selected: selected === term.slug}"><th scope="row"><button :disabled="saving" @click="selectTerm(term.slug)">{{ term.name }}</button></th><td>{{ term.category }}</td><td class="admin-count">{{ term.related_terms_count ?? 0 }}件</td><td><span class="admin-status" :class="'review-' + term.review_status">{{ reviewLabels[term.review_status] }}</span></td><td><span class="admin-status" :class="term.status === 'published' ? 'is-published' : 'is-private'">{{ term.status === 'published' ? '公開' : '非公開' }}</span></td></tr><tr v-if="!loading && !terms.length"><td colspan="5" class="admin-no-terms">該当する用語はありません。</td></tr></tbody></table></div><div class="admin-pagination"><button :disabled="page <= 1 || loading" @click="filterList(page - 1)">前へ</button><span>{{ page }} / {{ lastPage }}</span><button :disabled="page >= lastPage || loading" @click="filterList(page + 1)">次へ</button></div></aside>
           <section id="admin-term-editor" class="admin-box admin-editor"><p v-if="!editing" class="admin-placeholder">一覧から用語を選ぶか、「新規登録」を押してください。</p><form v-else @submit.prevent="save"><div class="admin-editor-heading"><h2>{{ selected ? '用語の編集' : '用語の新規登録' }}</h2><span v-if="dirty" class="admin-unsaved">未保存</span><button class="admin-primary" :disabled="saving">{{ saving ? '保存中…' : '保存する' }}</button></div>
