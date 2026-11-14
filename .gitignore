@@ -1,0 +1,17 @@
+**/vendor/
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.cache/
+**/models/
+**/*.sqlite*
+**/.phpunit.result.cache
+data/index/
+
+**/*.log
+search-service/server.pid
+.local/
+!backend/.env.sqlite.example

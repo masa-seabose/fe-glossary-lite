@@ -1,0 +1,1722 @@
+[
+  {
+    "id": "componentware",
+    "name": "コンポーネントウェア",
+    "reading": "こんぽーねんとうぇあ",
+    "english": "Componentware",
+    "aliases": [
+      "コンポーネントウエア"
+    ],
+    "category": "ソフトウェア開発",
+    "description": "再利用できるソフトウェア部品を組み合わせて、システムを構築する考え方や仕組み。",
+    "keywords": [
+      "部品",
+      "組み合わせ",
+      "再利用"
+    ],
+    "related": [
+      "class-library",
+      "cots"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "class-library",
+    "name": "クラスライブラリ",
+    "reading": "くらすらいぶらり",
+    "english": "Class Library",
+    "aliases": [],
+    "category": "ソフトウェア開発",
+    "description": "プログラムの開発で再利用できるクラスをまとめたもの。",
+    "keywords": [
+      "クラス",
+      "再利用",
+      "オブジェクト指向"
+    ],
+    "related": [
+      "componentware",
+      "design-pattern"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "design-pattern",
+    "name": "デザインパターン",
+    "reading": "でざいんぱたーん",
+    "english": "Design Pattern",
+    "aliases": [],
+    "category": "ソフトウェア開発",
+    "description": "ソフトウェア設計で繰り返し現れる問題に対して、定型化された設計上の解決策。",
+    "keywords": [
+      "設計",
+      "解決策",
+      "定型",
+      "再利用"
+    ],
+    "related": [
+      "class-library"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cots",
+    "name": "COTS",
+    "reading": "こっつ",
+    "english": "Commercial Off-The-Shelf",
+    "aliases": [
+      "市販既製品",
+      "商用既製品"
+    ],
+    "category": "ソフトウェア開発",
+    "description": "既製品として市販されているソフトウェアなど。独自開発せず、既存の製品を調達して利用する。",
+    "keywords": [
+      "市販",
+      "購入",
+      "既製品",
+      "調達"
+    ],
+    "related": [
+      "componentware",
+      "class-library"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "arithmetic-unit",
+    "name": "演算装置",
+    "reading": "えんざんそうち",
+    "english": "Arithmetic Unit",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "加減算や比較、論理演算などを行う装置。制御装置とともにCPUの主要な機能を構成する。",
+    "keywords": [
+      "コンピュータの構成",
+      "演算装置"
+    ],
+    "related": [
+      "control-unit",
+      "cpu"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "コンピュータの構成",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "control-unit",
+    "name": "制御装置",
+    "reading": "せいぎょそうち",
+    "english": "Control Unit",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令を取り出して解読し、演算装置や記憶装置、入出力装置などへ動作の指示を出す装置。",
+    "keywords": [
+      "コンピュータの構成",
+      "制御装置"
+    ],
+    "related": [
+      "arithmetic-unit",
+      "instruction-fetch",
+      "instruction-decoder"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "コンピュータの構成",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "storage-unit",
+    "name": "記憶装置",
+    "reading": "きおくそうち",
+    "english": "Storage Unit",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プログラムやデータ、処理結果を記憶する装置。主記憶装置と補助記憶装置などがある。",
+    "keywords": [
+      "コンピュータの構成",
+      "記憶装置"
+    ],
+    "related": [
+      "cpu",
+      "input-unit",
+      "output-unit"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "コンピュータの構成",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "input-unit",
+    "name": "入力装置",
+    "reading": "にゅうりょくそうち",
+    "english": "Input Unit",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "外部からデータや指示をコンピュータに取り込む装置。キーボードやマウス、スキャナーなどがある。",
+    "keywords": [
+      "コンピュータの構成",
+      "入力装置"
+    ],
+    "related": [
+      "output-unit",
+      "storage-unit"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "コンピュータの構成",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "output-unit",
+    "name": "出力装置",
+    "reading": "しゅつりょくそうち",
+    "english": "Output Unit",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "処理結果などを外部へ取り出す装置。ディスプレイやプリンターなどがある。",
+    "keywords": [
+      "コンピュータの構成",
+      "出力装置"
+    ],
+    "related": [
+      "input-unit",
+      "storage-unit"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "コンピュータの構成",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "cpu",
+    "name": "CPU",
+    "reading": "しーぴーゆー",
+    "english": "Central Processing Unit",
+    "aliases": [
+      "中央処理装置"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プログラムの命令を解釈して演算や制御を行う、コンピュータの中心となる装置。",
+    "keywords": [
+      "プロセッサの種類",
+      "CPU",
+      "中央処理装置"
+    ],
+    "related": [
+      "arithmetic-unit",
+      "control-unit",
+      "gpu",
+      "npu"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "gpu",
+    "name": "GPU",
+    "reading": "じーぴーゆー",
+    "english": "Graphics Processing Unit",
+    "aliases": [
+      "画像処理装置"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "画像処理に適したプロセッサ。多数の演算を並列に行う構造をもち、画像以外の計算にも利用される。",
+    "keywords": [
+      "プロセッサの種類",
+      "GPU",
+      "画像処理装置"
+    ],
+    "related": [
+      "cpu",
+      "gpgpu",
+      "simd"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "fpu",
+    "name": "FPU",
+    "reading": "えふぴーゆー",
+    "english": "Floating Point Unit",
+    "aliases": [
+      "浮動小数点演算装置"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "浮動小数点数の演算を行う演算ユニット。CPUに内蔵される場合や、独立した装置として実装される場合がある。",
+    "keywords": [
+      "プロセッサの種類",
+      "FPU",
+      "浮動小数点演算装置"
+    ],
+    "related": [
+      "cpu",
+      "arithmetic-unit"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "gpgpu",
+    "name": "GPGPU",
+    "reading": "じーぴーじーぴーゆー",
+    "english": "General-Purpose computing on Graphics Processing Units",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "GPUの計算能力を、画像処理に限らず科学技術計算や機械学習などの汎用的な計算に利用すること。",
+    "keywords": [
+      "プロセッサの種類",
+      "GPGPU"
+    ],
+    "related": [
+      "gpu",
+      "parallel-processing",
+      "npu"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "npu",
+    "name": "NPU",
+    "reading": "えぬぴーゆー",
+    "english": "Neural Processing Unit",
+    "aliases": [
+      "ニューラルプロセッシングユニット"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "ニューラルネットワークで使う積和演算などを効率よく処理するための専用プロセッサ。",
+    "keywords": [
+      "プロセッサの種類",
+      "NPU",
+      "ニューラルプロセッシングユニット"
+    ],
+    "related": [
+      "cpu",
+      "gpu",
+      "gpgpu"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "processor-architecture",
+    "name": "プロセッサのアーキテクチャ",
+    "reading": "ぷろせっさのあーきてくちゃ",
+    "english": "Processor Architecture",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プロセッサの基本的な設計方式。命令セット、レジスタ構成、命令の実行方式などに関係する。",
+    "keywords": [
+      "プロセッサの種類",
+      "プロセッサのアーキテクチャ"
+    ],
+    "related": [
+      "risc",
+      "cisc",
+      "register"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "risc",
+    "name": "RISC",
+    "reading": "りすく",
+    "english": "Reduced Instruction Set Computer",
+    "aliases": [
+      "縮小命令セットコンピュータ"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "比較的単純な命令を中心に命令セットを構成する設計方式。命令実行やパイプライン処理を効率化しやすい。",
+    "keywords": [
+      "プロセッサの種類",
+      "RISC",
+      "縮小命令セットコンピュータ"
+    ],
+    "related": [
+      "cisc",
+      "processor-architecture",
+      "instruction-pipeline"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "cisc",
+    "name": "CISC",
+    "reading": "しすく",
+    "english": "Complex Instruction Set Computer",
+    "aliases": [
+      "複雑命令セットコンピュータ"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "複雑な処理を行う命令を含む、多様な命令セットを備える設計方式。",
+    "keywords": [
+      "プロセッサの種類",
+      "CISC",
+      "複雑命令セットコンピュータ"
+    ],
+    "related": [
+      "risc",
+      "processor-architecture"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "processor-performance",
+    "name": "プロセッサの性能",
+    "reading": "ぷろせっさのせいのう",
+    "english": "Processor Performance",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "処理を実行する速さや能力。命令数、平均CPI、クロック周波数などを考慮して評価する。CPU実行時間は、命令数×平均CPI÷クロック周波数で求められる。",
+    "keywords": [
+      "プロセッサの種類",
+      "プロセッサの性能"
+    ],
+    "related": [
+      "clock-frequency",
+      "cpi",
+      "mips"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "clock-frequency",
+    "name": "クロック周波数",
+    "reading": "くろっくしゅうはすう",
+    "english": "Clock Frequency",
+    "aliases": [
+      "クロック数"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プロセッサの動作の基準となるクロックが1秒間に繰り返される回数。単位はHz。周波数だけで異なるプロセッサの性能を比較することはできない。",
+    "keywords": [
+      "プロセッサの種類",
+      "クロック周波数",
+      "クロック数"
+    ],
+    "related": [
+      "cpi",
+      "mips",
+      "processor-performance"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "cpi",
+    "name": "CPI",
+    "reading": "しーぴーあい",
+    "english": "Cycles Per Instruction",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "1命令の実行に必要なクロックサイクル数。実行する命令の種類によって異なり、性能評価には平均値を使うことがある。",
+    "keywords": [
+      "プロセッサの種類",
+      "CPI"
+    ],
+    "related": [
+      "clock-frequency",
+      "mips",
+      "processor-performance"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "mips",
+    "name": "MIPS",
+    "reading": "みっぷす",
+    "english": "Million Instructions Per Second",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "1秒間に実行できる命令数を百万命令単位で表した指標。同じクロック周波数でも平均CPIによって値が変わり、命令セットが異なる場合の単純比較には適さない。",
+    "keywords": [
+      "プロセッサの種類",
+      "MIPS"
+    ],
+    "related": [
+      "cpi",
+      "clock-frequency",
+      "processor-performance"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの種類",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "register",
+    "name": "レジスタ",
+    "reading": "れじすた",
+    "english": "Register",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プロセッサ内部にある高速な記憶領域。演算対象のデータ、アドレス、処理状態などを一時的に保持する。",
+    "keywords": [
+      "プロセッサの構造と方式",
+      "レジスタ"
+    ],
+    "related": [
+      "program-counter",
+      "index-register",
+      "base-register",
+      "stack-pointer"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの構造と方式",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "instruction-decoder",
+    "name": "デコーダ",
+    "reading": "でこーだ",
+    "english": "Instruction Decoder",
+    "aliases": [
+      "命令デコーダ",
+      "命令解読器"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令の内容を解読し、実行に必要な制御信号を生成する回路。",
+    "keywords": [
+      "プロセッサの構造と方式",
+      "デコーダ",
+      "命令デコーダ",
+      "命令解読器"
+    ],
+    "related": [
+      "control-unit",
+      "instruction",
+      "instruction-fetch"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの構造と方式",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "program-counter",
+    "name": "命令アドレスレジスタ",
+    "reading": "めいれいあどれすれじすた",
+    "english": "Program Counter",
+    "aliases": [
+      "プログラムカウンター",
+      "プログラムカウンタ",
+      "PC"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "次に取り出す命令のアドレスを保持するレジスタ。通常は命令の取り出しに伴って更新され、分岐時などには分岐先のアドレスに変更される。",
+    "keywords": [
+      "プロセッサの構造と方式",
+      "命令アドレスレジスタ",
+      "プログラムカウンター",
+      "プログラムカウンタ",
+      "PC"
+    ],
+    "related": [
+      "register",
+      "instruction-fetch"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの構造と方式",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "index-register",
+    "name": "インデックスレジスタ",
+    "reading": "いんでっくすれじすた",
+    "english": "Index Register",
+    "aliases": [
+      "指標レジスタ"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "インデックスアドレス方式で、命令のアドレス部に加える値を保持するレジスタ。配列などの連続したデータへのアクセスに利用される。",
+    "keywords": [
+      "プロセッサの構造と方式",
+      "インデックスレジスタ",
+      "指標レジスタ"
+    ],
+    "related": [
+      "register",
+      "addressing-mode",
+      "base-register"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの構造と方式",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "base-register",
+    "name": "ベースレジスタ",
+    "reading": "べーすれじすた",
+    "english": "Base Register",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "ベースアドレス方式で基準となるアドレスを保持するレジスタ。命令のアドレス部にある変位を加えて、実効アドレスを求める。",
+    "keywords": [
+      "プロセッサの構造と方式",
+      "ベースレジスタ"
+    ],
+    "related": [
+      "register",
+      "addressing-mode",
+      "index-register"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの構造と方式",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "stack-pointer",
+    "name": "スタックポインタ",
+    "reading": "すたっくぽいんた",
+    "english": "Stack Pointer",
+    "aliases": [
+      "SP"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "スタックの先頭位置を管理するレジスタ。サブルーチンの呼出しや割込み処理などで、戻り先やデータを保存・復元するときに使う。",
+    "keywords": [
+      "プロセッサの構造と方式",
+      "スタックポインタ",
+      "SP"
+    ],
+    "related": [
+      "register",
+      "interrupt"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの構造と方式",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "instruction",
+    "name": "命令",
+    "reading": "めいれい",
+    "english": "Instruction",
+    "aliases": [
+      "機械語命令"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プロセッサに処理を指示する情報。一般に、処理の種類を表す命令コードと、処理対象を指定する情報などで構成される。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "命令",
+      "機械語命令"
+    ],
+    "related": [
+      "operand",
+      "instruction-fetch",
+      "instruction-decoder"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "operand",
+    "name": "アドレス部（オペランド）",
+    "reading": "あどれすぶ",
+    "english": "Operand",
+    "aliases": [
+      "アドレス部",
+      "オペランド"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令の処理対象を指定する部分。アドレス方式によって、データそのもの、レジスタ、記憶位置を求めるための情報などを表す。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "アドレス部（オペランド）",
+      "アドレス部",
+      "オペランド"
+    ],
+    "related": [
+      "instruction",
+      "addressing-mode"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "instruction-fetch",
+    "name": "フェッチ",
+    "reading": "ふぇっち",
+    "english": "Instruction Fetch",
+    "aliases": [
+      "命令フェッチ",
+      "命令取出し",
+      "命令取り出し"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令アドレスレジスタなどが示す位置から、実行する命令を取り出すこと。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "フェッチ",
+      "命令フェッチ",
+      "命令取出し",
+      "命令取り出し"
+    ],
+    "related": [
+      "program-counter",
+      "instruction",
+      "instruction-decoder"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "addressing-mode",
+    "name": "アドレス方式",
+    "reading": "あどれすほうしき",
+    "english": "Addressing Mode",
+    "aliases": [
+      "アドレッシング",
+      "アドレス指定方式"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令の処理対象となるデータや、その実効アドレスを指定・計算する方式。即値、直接、間接、相対、インデックス、ベースなどがある。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "アドレス方式",
+      "アドレッシング",
+      "アドレス指定方式"
+    ],
+    "related": [
+      "operand",
+      "index-register",
+      "base-register",
+      "program-counter"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "interrupt",
+    "name": "割込み",
+    "reading": "わりこみ",
+    "english": "Interrupt",
+    "aliases": [
+      "割り込み"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "実行中の処理を一時的に中断し、発生した事象に対応する処理へ制御を移す仕組み。必要な状態を保存し、処理後に復帰する。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "割込み",
+      "割り込み"
+    ],
+    "related": [
+      "svc-interrupt",
+      "io-interrupt",
+      "program-interrupt",
+      "stack-pointer"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "svc-interrupt",
+    "name": "SVC割込み",
+    "reading": "えすぶいしーわりこみ",
+    "english": "Supervisor Call Interrupt",
+    "aliases": [
+      "SVC 割込み",
+      "SVC割り込み",
+      "スーパーバイザーコール割込み"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "プログラムがSVC命令などを実行し、OSの機能を要求することで発生する割込み。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "SVC割込み",
+      "SVC 割込み",
+      "SVC割り込み",
+      "スーパーバイザーコール割込み"
+    ],
+    "related": [
+      "interrupt",
+      "program-interrupt"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "io-interrupt",
+    "name": "入出力割込み",
+    "reading": "にゅうしゅつりょくわりこみ",
+    "english": "I/O Interrupt",
+    "aliases": [
+      "入出力割り込み"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "入出力処理の完了などを、入出力装置側からプロセッサに通知する割込み。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "入出力割込み",
+      "入出力割り込み"
+    ],
+    "related": [
+      "interrupt",
+      "input-unit",
+      "output-unit"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "program-interrupt",
+    "name": "プログラム割込み",
+    "reading": "ぷろぐらむわりこみ",
+    "english": "Program Interrupt",
+    "aliases": [
+      "プログラム割り込み"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令の実行に伴う異常などで発生する割込み。ゼロ除算、不正な命令、記憶領域への不正なアクセスなどが例となる。",
+    "keywords": [
+      "プロセッサの動作原理",
+      "プログラム割込み",
+      "プログラム割り込み"
+    ],
+    "related": [
+      "interrupt",
+      "svc-interrupt"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの動作原理",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "instruction-pipeline",
+    "name": "命令パイプライン",
+    "reading": "めいれいぱいぷらいん",
+    "english": "Instruction Pipeline",
+    "aliases": [
+      "パイプライン処理"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "命令の処理を複数の段階に分け、異なる命令の各段階を重ね合わせて実行する方式。単位時間あたりに完了する命令数を増やす。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "命令パイプライン",
+      "パイプライン処理"
+    ],
+    "related": [
+      "superscalar",
+      "risc",
+      "processor-performance"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "superscalar",
+    "name": "スーパースカラ",
+    "reading": "すーぱーすから",
+    "english": "Superscalar",
+    "aliases": [
+      "スーパースカラー"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "複数の実行ユニットなどを用い、1クロックで複数の命令を発行・実行できるようにする方式。命令間の依存関係などによって並列実行が制限される。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "スーパースカラ",
+      "スーパースカラー"
+    ],
+    "related": [
+      "instruction-pipeline",
+      "parallel-processing"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "multicore-processor",
+    "name": "マルチコアプロセッサ",
+    "reading": "まるちこあぷろせっさ",
+    "english": "Multicore Processor",
+    "aliases": [
+      "マルチコアCPU"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "1個のプロセッサ内に複数の処理コアを備えるプロセッサ。複数の処理を並行して実行できるが、高速化の程度はプログラムの並列化可能な割合などに依存する。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "マルチコアプロセッサ",
+      "マルチコアCPU"
+    ],
+    "related": [
+      "cpu",
+      "parallel-processing",
+      "amdahls-law"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "parallel-processing",
+    "name": "並列処理",
+    "reading": "へいれつしょり",
+    "english": "Parallel Processing",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "複数の演算器やプロセッサなどで処理を同時に進めること。命令列とデータ列の数に基づく分類にSISD、SIMD、MISD、MIMDがある。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "並列処理"
+    ],
+    "related": [
+      "sisd",
+      "simd",
+      "misd",
+      "mimd",
+      "multicore-processor"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "sisd",
+    "name": "SISD",
+    "reading": "えすあいえすでぃー",
+    "english": "Single Instruction Single Data",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "単一の命令列で単一のデータ列を処理する方式。フリンの分類の一つ。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "SISD"
+    ],
+    "related": [
+      "simd",
+      "misd",
+      "mimd"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "simd",
+    "name": "SIMD",
+    "reading": "しむでぃー",
+    "english": "Single Instruction Multiple Data",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "単一の命令列で複数のデータ列を処理する方式。同種の演算を多数のデータに適用する処理に適する。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "SIMD"
+    ],
+    "related": [
+      "sisd",
+      "misd",
+      "mimd",
+      "gpu"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "misd",
+    "name": "MISD",
+    "reading": "えむあいえすでぃー",
+    "english": "Multiple Instruction Single Data",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "複数の命令列で単一のデータ列を処理する方式。フリンの分類の一つで、一般的な実装例は少ない。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "MISD"
+    ],
+    "related": [
+      "sisd",
+      "simd",
+      "mimd"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "mimd",
+    "name": "MIMD",
+    "reading": "みむでぃー",
+    "english": "Multiple Instruction Multiple Data",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "複数の命令列で複数のデータ列を処理する方式。各プロセッサが異なる命令を実行できる。",
+    "keywords": [
+      "プロセッサの高速化技術",
+      "MIMD"
+    ],
+    "related": [
+      "sisd",
+      "simd",
+      "misd",
+      "multicore-processor"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "プロセッサの高速化技術",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "loosely-coupled-multiprocessor",
+    "name": "疎結合マルチプロセッサシステム",
+    "reading": "そけつごうまるちぷろせっさしすてむ",
+    "english": "Loosely Coupled Multiprocessor System",
+    "aliases": [
+      "疎結合システム"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "各プロセッサがそれぞれの主記憶をもち、通信路などで情報を交換しながら処理する構成。",
+    "keywords": [
+      "マルチプロセッサシステム",
+      "疎結合マルチプロセッサシステム",
+      "疎結合システム"
+    ],
+    "related": [
+      "tightly-coupled-multiprocessor",
+      "parallel-processing"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "マルチプロセッサシステム",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "tightly-coupled-multiprocessor",
+    "name": "密結合マルチプロセッサシステム",
+    "reading": "みつけつごうまるちぷろせっさしすてむ",
+    "english": "Tightly Coupled Multiprocessor System",
+    "aliases": [
+      "密結合システム"
+    ],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "複数のプロセッサが主記憶を共有し、協調して処理する構成。共有資源へのアクセスの競合などが性能に影響する。",
+    "keywords": [
+      "マルチプロセッサシステム",
+      "密結合マルチプロセッサシステム",
+      "密結合システム"
+    ],
+    "related": [
+      "loosely-coupled-multiprocessor",
+      "parallel-processing"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "マルチプロセッサシステム",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  },
+  {
+    "id": "amdahls-law",
+    "name": "アムダールの法則",
+    "reading": "あむだーるのほうそく",
+    "english": "Amdahl’s Law",
+    "aliases": [],
+    "category": "コンピュータ構成要素／プロセッサ",
+    "description": "処理の一部を高速化しても、全体の高速化には限界があることを示す法則。並列化可能な割合をp、プロセッサ数をnとすると、理想的な速度向上率は1÷((1−p)＋p÷n)となる。",
+    "keywords": [
+      "マルチプロセッサシステム",
+      "アムダールの法則"
+    ],
+    "related": [
+      "parallel-processing",
+      "multicore-processor"
+    ],
+    "status": "draft",
+    "syllabus": {
+      "major": {
+        "number": 4,
+        "name": "デジタル技術"
+      },
+      "middle": {
+        "number": 14,
+        "name": "システムの種類・構成"
+      },
+      "minor": {
+        "number": 3,
+        "name": "コンピュータ構成要素"
+      },
+      "item": "プロセッサ",
+      "group": "マルチプロセッサシステム",
+      "source": "ユーザー提供のシラバス抜粋（Copyright(c) 2026 IPA）",
+      "editorial_status": "解説は新規作成・未校閲"
+    }
+  }
+]

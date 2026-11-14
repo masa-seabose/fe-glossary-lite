@@ -1,0 +1,21 @@
+name: fe-glossary-lite
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:33067:3306"
+    environment:
+      MARIADB_DATABASE: fe_glossary
+      MARIADB_USER: glossary
+      MARIADB_PASSWORD: local_glossary_only
+      MARIADB_ROOT_PASSWORD: local_root_only
+    volumes:
+      - glossary-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  glossary-db:

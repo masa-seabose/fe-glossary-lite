@@ -1,0 +1,192 @@
+[
+  {
+    "query": "次に実行する命令の場所を覚えておくものは？",
+    "expected": "program-counter",
+    "seconds": 9.143,
+    "top3": [
+      {
+        "id": "instruction-fetch",
+        "score": 0.8524007201194763
+      },
+      {
+        "id": "program-counter",
+        "score": 0.8410272598266602
+      },
+      {
+        "id": "operand",
+        "score": 0.8353149890899658
+      }
+    ]
+  },
+  {
+    "query": "計算で使う値をプロセッサ内部に一時的に保持する高速な記憶場所",
+    "expected": "register",
+    "seconds": 0.015,
+    "top3": [
+      {
+        "id": "register",
+        "score": 0.9199829697608948
+      },
+      {
+        "id": "stack-pointer",
+        "score": 0.8708385825157166
+      },
+      {
+        "id": "index-register",
+        "score": 0.8570656776428223
+      }
+    ]
+  },
+  {
+    "query": "既製品のソフトを買って独自開発を減らしたい",
+    "expected": "cots",
+    "seconds": 0.01,
+    "top3": [
+      {
+        "id": "cots",
+        "score": 0.8725024461746216
+      },
+      {
+        "id": "componentware",
+        "score": 0.7766937017440796
+      },
+      {
+        "id": "amdahls-law",
+        "score": 0.752533495426178
+      }
+    ]
+  },
+  {
+    "query": "よくある設計上の問題に対する定番の解決方法",
+    "expected": "design-pattern",
+    "seconds": 0.011,
+    "top3": [
+      {
+        "id": "design-pattern",
+        "score": 0.8470203280448914
+      },
+      {
+        "id": "amdahls-law",
+        "score": 0.7900480031967163
+      },
+      {
+        "id": "risc",
+        "score": 0.7899227142333984
+      }
+    ]
+  },
+  {
+    "query": "画像を大量に並列計算する装置",
+    "expected": "gpu",
+    "seconds": 0.01,
+    "top3": [
+      {
+        "id": "gpu",
+        "score": 0.88104248046875
+      },
+      {
+        "id": "gpgpu",
+        "score": 0.8468505144119263
+      },
+      {
+        "id": "parallel-processing",
+        "score": 0.8434610962867737
+      }
+    ]
+  },
+  {
+    "query": "一つの命令でたくさんのデータを同時に処理する方式",
+    "expected": "simd",
+    "seconds": 0.009,
+    "top3": [
+      {
+        "id": "simd",
+        "score": 0.9119923114776611
+      },
+      {
+        "id": "mimd",
+        "score": 0.8928939700126648
+      },
+      {
+        "id": "sisd",
+        "score": 0.8867752552032471
+      }
+    ]
+  },
+  {
+    "query": "処理の一部を並列化しても全体の速度向上には限界があるという法則",
+    "expected": "amdahls-law",
+    "seconds": 0.014,
+    "top3": [
+      {
+        "id": "amdahls-law",
+        "score": 0.9233411550521851
+      },
+      {
+        "id": "parallel-processing",
+        "score": 0.8337723016738892
+      },
+      {
+        "id": "superscalar",
+        "score": 0.8233370780944824
+      }
+    ]
+  },
+  {
+    "query": "装置の読み書きが終わったことを知らせて処理を中断する仕組み",
+    "expected": "io-interrupt",
+    "seconds": 0.014,
+    "top3": [
+      {
+        "id": "interrupt",
+        "score": 0.8608701825141907
+      },
+      {
+        "id": "io-interrupt",
+        "score": 0.8421140313148499
+      },
+      {
+        "id": "program-counter",
+        "score": 0.8164040446281433
+      }
+    ]
+  },
+  {
+    "query": "明日の東京の天気を教えて",
+    "expected": null,
+    "seconds": 0.01,
+    "top3": [
+      {
+        "id": "cots",
+        "score": 0.7416073083877563
+      },
+      {
+        "id": "amdahls-law",
+        "score": 0.7228150367736816
+      },
+      {
+        "id": "output-unit",
+        "score": 0.7198533415794373
+      }
+    ]
+  },
+  {
+    "query": "おすすめのケーキの作り方",
+    "expected": null,
+    "seconds": 0.011,
+    "top3": [
+      {
+        "id": "amdahls-law",
+        "score": 0.7621989846229553
+      },
+      {
+        "id": "superscalar",
+        "score": 0.7491207122802734
+      },
+      {
+        "id": "parallel-processing",
+        "score": 0.7385923266410828
+      }
+    ]
+  }
+]
