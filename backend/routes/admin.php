@@ -12,6 +12,9 @@ Route::prefix('api/admin')->group(function () {
     Route::middleware(['auth', RequireAdmin::class])->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout']);
         Route::put('/password', [AdminAuthController::class, 'password']);
+        Route::get('/search-settings', [\App\Http\Controllers\AdminSearchSettingsController::class, 'show']);
+        Route::put('/search-settings', [\App\Http\Controllers\AdminSearchSettingsController::class, 'update']);
+        Route::post('/search-comparison', \App\Http\Controllers\AdminSearchComparisonController::class);
         Route::get('/terms', [AdminTermController::class, 'index']);
         Route::get('/term-options', [AdminTermController::class, 'options']);
         Route::get('/terms/{term:slug}', [AdminTermController::class, 'show']);

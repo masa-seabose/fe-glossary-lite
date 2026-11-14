@@ -68,6 +68,16 @@ class SearchEngine:
 engine = SearchEngine()
 
 
+@app.post('/search/triple')
+def triple_search(request: SearchInput):
+    from hybrid import retrieve
+    if len({doc.id for doc in request.documents}) != len(request.documents):
+        raise HTTPException(status_code=422, detail='Duplicate document IDs')
+    if not request.documents:
+        return {'results': [], 'engines': {}, 'warnings': [], 'strategy': 'triple', 'degraded': False}
+    return retrieve(request.query, request.documents, engine)
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "model": MODEL_NAME, "model_loaded": engine.model is not None}

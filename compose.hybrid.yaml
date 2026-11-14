@@ -1,0 +1,18 @@
+name: fe-glossary-hybrid
+services:
+  softmatcha2:
+    build:
+      context: ./search-service/softmatcha2
+    ports:
+      - "127.0.0.1:8002:8002"
+    environment:
+      MODEL_PATH: /models/ruri-v3-30m
+      INDEX_ROOT: /indexes
+    volumes:
+      - ./search-service/softmatcha2:/app:ro
+      - ./search-service/models/ruri-v3-30m:/models/ruri-v3-30m:ro
+      - hybrid-softmatcha-index:/indexes
+    cpus: 2
+    mem_limit: 3g
+volumes:
+  hybrid-softmatcha-index:

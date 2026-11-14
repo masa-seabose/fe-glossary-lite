@@ -7,7 +7,7 @@ foreach ($name in @('frontend', 'backend', 'search')) {
     $record = Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
     $process = Get-Process -Id $record.pid -ErrorAction SilentlyContinue
     if (-not $process) { continue }
-    if ($process.StartTime.ToUniversalTime().ToString('o') -ne $record.started) {
+    if ($process.StartTime.ToUniversalTime() -ne ([datetime]$record.started).ToUniversalTime()) {
         Write-Warning "$name のプロセスIDは別のプロセスに再利用されています。停止を省略します。"
         continue
     }

@@ -14,7 +14,7 @@ class GlossaryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['search.include_drafts' => true, 'search.semantic_enabled' => false]);
+        config(['search.strategy' => 'baseline', 'search.include_drafts' => true, 'search.semantic_enabled' => false]);
         $this->seed(TermSeeder::class);
     }
 
