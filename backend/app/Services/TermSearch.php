@@ -62,7 +62,7 @@ class TermSearch
                     $term = $terms->firstWhere('slug', $hit['id']);
                     if ($term) {
                         $tripleRanked[$term->slug] = ['term' => $term, 'rank' => (float) $hit['score'], 'match' => 'semantic',
-                            'sources' => $hit['sources'] ?? [], 'source_scores' => $hit['source_scores'] ?? []];
+                            'sources' => $hit['sources'] ?? [], 'source_scores' => $hit['source_scores'] ?? [], 'selection_reasons' => $hit['selection_reasons'] ?? []];
                     }
                 }
                 $ranked = $tripleRanked;
@@ -99,11 +99,12 @@ class TermSearch
                 $warning = '意味検索を利用できないため、キーワード検索の結果を表示しています。';
             }
         }
-        $results = collect($ranked)->sortByDesc('rank')->take(10)->values()->map(fn ($hit) => [
+        $results = collect($ranked)->sortByDesc('rank')->when(!$tripleComplete, fn ($hits) => $hits->take(10))->values()->map(fn ($hit) => [
             ...$hit['term']->only(['slug', 'name', 'reading', 'english', 'category', 'description', 'status']),
             'match' => $hit['match'],
             'sources' => $hit['sources'] ?? [$hit['match']],
             'source_scores' => $hit['source_scores'] ?? [],
+            'selection_reasons' => $hit['selection_reasons'] ?? [],
             'related_terms' => $hit['term']->relatedTerms->map(fn ($term) => $term->only(['slug', 'name']))->values()->all(),
         ])->all();
         return ['query' => $query, 'mode' => $mode, 'warning' => $warning, 'engines' => $engines, 'data' => $results];

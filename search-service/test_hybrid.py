@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import httpx
-from hybrid import bm25, fuse, retrieve
+from hybrid import bm25, fuse, retrieve, select_candidates
 
 
 class Tokenizer:
@@ -19,6 +19,34 @@ class Document:
 
 
 class HybridTest(unittest.TestCase):
+
+    def test_selection_rejects_lexical_only_and_distant_semantic_hits(self):
+        rankings = {'ruri': [{'id': 'gpu', 'score': .93}, {'id': 'cpu', 'score': .86}],
+                    'bm25': [{'id': 'cpu', 'score': 10}, {'id': 'gpu', 'score': 8}, {'id': 'other', 'score': 6}]}
+        self.assertEqual([h['id'] for h in select_candidates(fuse(rankings), rankings)], ['gpu'])
+
+    def test_selection_keeps_all_close_alternatives_without_count_limit(self):
+        rankings = {'ruri': [{'id': str(i), 'score': .92 - i * .001} for i in range(15)]}
+        self.assertEqual(len(select_candidates(fuse(rankings), rankings)), 15)
+
+    def test_selection_allows_strong_phrase_with_lexical_support(self):
+        rankings = {'softmatcha2': [{'id': 'a', 'score': .9}, {'id': 'b', 'score': .7}, {'id': 'c', 'score': .95}],
+                    'bm25': [{'id': 'a', 'score': 2}, {'id': 'b', 'score': 3}]}
+        self.assertEqual([h['id'] for h in select_candidates(fuse(rankings), rankings)], ['a'])
+        self.assertEqual(select_candidates(fuse({'bm25': rankings['bm25']}), {'bm25': rankings['bm25']}), [])
+
+    def test_selection_does_not_force_a_result_below_minimum(self):
+        rankings = {'ruri': [{'id': 'a', 'score': .8}]}
+        self.assertEqual(select_candidates(fuse(rankings), rankings), [])
+
+    def test_thresholds_can_be_tuned_and_invalid_values_are_rejected(self):
+        rankings = {'ruri': [{'id': 'a', 'score': .9}, {'id': 'b', 'score': .86}]}
+        with patch.dict('os.environ', {'SEARCH_RURI_SCORE_MARGIN': '0.05'}):
+            self.assertEqual(len(select_candidates(fuse(rankings), rankings)), 2)
+        with patch.dict('os.environ', {'SEARCH_RURI_MIN_SCORE': 'nan'}):
+            with self.assertRaises(ValueError):
+                select_candidates(fuse(rankings), rankings)
+
     def test_bm25_ranks_matching_documents_and_ignores_stop_words(self):
         documents = [Document('a', 'risc processor'), Document('b', 'cisc processor'), Document('c', 'other')]
         self.assertEqual(bm25('risc', documents, Tokenizer())[0]['id'], 'a')

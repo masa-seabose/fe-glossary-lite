@@ -55,7 +55,32 @@ def fuse(rankings, k=60):
             item['score'] += 1 / (k + rank)
             item['source_scores'][engine] = float(hit['score'])
             item['sources'].append(engine)
-    return sorted(combined.values(), key=lambda hit: (-hit['score'], hit['id']))[:10]
+    return sorted(combined.values(), key=lambda hit: (-hit['score'], hit['id']))
+
+
+
+def select_candidates(hits, rankings):
+    """Filter by relevance before display, without a fixed result count.
+
+    RRF scores are ranks, not confidence. Use the underlying engine scores.
+    Thresholds are tuning values, not probabilities of a correct answer.
+    """
+    minimum = float(os.environ.get('SEARCH_RURI_MIN_SCORE', '0.82'))
+    margin = float(os.environ.get('SEARCH_RURI_SCORE_MARGIN', '0.025'))
+    phrase_minimum = float(os.environ.get('SEARCH_SOFTMATCHA_MIN_SCORE', '0.85'))
+    if not all(math.isfinite(x) and 0 <= x <= 1 for x in (minimum, margin, phrase_minimum)):
+        raise ValueError('Invalid search relevance thresholds')
+    best = max((hit['score'] for hit in rankings.get('ruri', [])), default=0.)
+    cutoff = max(minimum, best - margin)
+    selected = []
+    for hit in hits:
+        scores = hit['source_scores']
+        semantic = scores.get('ruri', -1) >= cutoff
+        phrase = scores.get('softmatcha2', -1) >= phrase_minimum and scores.get('bm25', 0) > 0
+        if semantic or phrase:
+            selected.append({**hit, 'selection_reasons':
+                (['semantic_near_best'] if semantic else []) + (['strong_phrase_and_keyword'] if phrase else [])})
+    return selected
 
 
 def retrieve(query, documents, ruri_engine):
@@ -86,5 +111,5 @@ def retrieve(query, documents, ruri_engine):
     except Exception:
         engines['softmatcha2'] = {'status': 'unavailable'}
         warnings.append('SoftMatcha 2を利用できないため、利用可能な検索方式だけで表示しています。')
-    return {'results': fuse(rankings), 'engines': engines, 'warnings': warnings,
+    return {'results': select_candidates(fuse(rankings), rankings), 'engines': engines, 'warnings': warnings,
             'strategy': 'triple', 'degraded': any(info['status'] != 'ok' for info in engines.values())}

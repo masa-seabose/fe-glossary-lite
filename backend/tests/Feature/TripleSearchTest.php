@@ -20,6 +20,22 @@ class TripleSearchTest extends TestCase
         config(['search.semantic_enabled' => true, 'search.strategy' => 'triple', 'search.include_drafts' => false]);
     }
 
+
+    public function test_triple_search_preserves_all_selected_candidates_without_display_truncation(): void
+    {
+        config(['search.include_drafts' => true]);
+        $hits = Term::orderBy('slug')->take(12)->get()->map(fn ($term) => [
+            'id' => $term->slug, 'score' => .03, 'sources' => ['ruri'],
+            'source_scores' => ['ruri' => .9], 'selection_reasons' => ['semantic_near_best'],
+        ])->all();
+        Http::fake(['*/search/triple' => Http::response([
+            'results' => $hits, 'engines' => ['ruri' => ['status' => 'ok']], 'degraded' => false,
+        ])]);
+        $this->postJson('/api/search', ['query' => '複数の有力な候補を確認する質問'])
+            ->assertOk()->assertJsonCount(12, 'data')
+            ->assertJsonPath('data.0.selection_reasons.0', 'semantic_near_best');
+    }
+
     private function response(bool $degraded = false): array
     {
         return ['results' => [
