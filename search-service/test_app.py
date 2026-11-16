@@ -29,6 +29,19 @@ class SearchTest(unittest.TestCase):
         docs[0].text = '変更された解説'
         engine.search('市販のソフト', docs)
         self.assertEqual(len(engine.model.calls), 5)
+        self.assertEqual(engine.model.calls[3], ['検索文書: 変更された解説'])
+
+
+    def test_category_switch_reuses_vectors_and_filters_before_top_ten(self):
+        engine = SearchEngine()
+        engine.model = FakeEncoder()
+        docs = [Document(id=str(i), text='市販製品') for i in range(12)]
+        engine.search('市販', docs, ['11'])
+        self.assertEqual(engine.search('市販', docs, ['0'])[0]['id'], '0')
+        self.assertEqual(engine.search('市販', docs, ['11'])[0]['id'], '11')
+        self.assertEqual(len(engine.model.calls), 4)  # one corpus encoding + three questions
+        self.assertEqual(engine.search('市販', docs, []), [])
+        self.assertEqual(len(engine.model.calls), 4)
 
     def test_validation_empty_documents_and_unavailable_model(self):
         client = TestClient(app)

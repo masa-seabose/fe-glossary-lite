@@ -47,6 +47,17 @@ class HybridTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 select_candidates(fuse(rankings), rankings)
 
+
+    def test_category_scope_is_sent_separately_from_shared_corpus(self):
+        docs = [Document('a', 'risc'), Document('b', 'cisc')]
+        engine = SimpleNamespace(search=lambda *args: [{'id': 'a', 'score': .9}], model=SimpleNamespace(tokenizer=Tokenizer()))
+        response = httpx.Response(200, json={'results': [{'id': 'a', 'score': .9}, {'id': 'b', 'score': 1.}]}, request=httpx.Request('POST', 'http://test'))
+        with patch('hybrid.httpx.post', return_value=response) as post:
+            result = retrieve('risc', docs, engine, ['a'])
+        self.assertEqual([h['id'] for h in result['results']], ['a'])
+        self.assertEqual(len(post.call_args.kwargs['json']['documents']), 2)
+        self.assertEqual(post.call_args.kwargs['json']['allowed_ids'], ['a'])
+
     def test_bm25_ranks_matching_documents_and_ignores_stop_words(self):
         documents = [Document('a', 'risc processor'), Document('b', 'cisc processor'), Document('c', 'other')]
         self.assertEqual(bm25('risc', documents, Tokenizer())[0]['id'], 'a')

@@ -83,13 +83,17 @@ def select_candidates(hits, rankings):
     return selected
 
 
-def retrieve(query, documents, ruri_engine):
+def retrieve(query, documents, ruri_engine, allowed_ids=None):
     rankings, engines, warnings = {}, {}, []
+    allowed = {doc.id for doc in documents} if allowed_ids is None else set(allowed_ids) & {doc.id for doc in documents}
+    scoped_documents = [doc for doc in documents if doc.id in allowed]
+    if not scoped_documents:
+        return {'results': [], 'engines': {}, 'warnings': [], 'strategy': 'triple', 'degraded': False}
     try:
-        rankings['ruri'] = [hit for hit in ruri_engine.search(query, documents) if hit['score'] >= .82]
+        rankings['ruri'] = [hit for hit in ruri_engine.search(query, documents, list(allowed)) if hit['score'] >= .82]
         engines['ruri'] = {'status': 'ok', 'count': len(rankings['ruri'])}
         tokenizer = ruri_engine.model.tokenizer
-        rankings['bm25'] = bm25(query, documents, tokenizer)
+        rankings['bm25'] = bm25(query, scoped_documents, tokenizer)
         engines['bm25'] = {'status': 'ok', 'count': len(rankings['bm25'])}
     except Exception:
         # BM25's tokenizer uses the local Ruri vocabulary; report that dependency explicitly.
@@ -99,10 +103,9 @@ def retrieve(query, documents, ruri_engine):
     try:
         url = os.environ.get('SOFTMATCHA_URL', 'http://127.0.0.1:8002')
         response = httpx.post(url.rstrip('/') + '/search', json={'query': query,
-            'documents': [doc.model_dump() for doc in documents]}, timeout=15)
+            'documents': [doc.model_dump() for doc in documents], 'allowed_ids': list(allowed)}, timeout=15)
         response.raise_for_status()
         payload = response.json()
-        allowed = {doc.id for doc in documents}
         hits = payload['results']
         if not isinstance(hits, list) or any(not isinstance(hit.get('id'), str) or not isinstance(hit.get('score'), (float, int)) or not math.isfinite(hit['score']) for hit in hits):
             raise ValueError('Malformed SoftMatcha 2 response')

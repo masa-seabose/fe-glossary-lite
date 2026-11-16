@@ -30,6 +30,7 @@ class Document(BaseModel):
 class SearchInput(BaseModel):
     query: str = Field(min_length=1, max_length=500)
     documents: list[Document] = Field(max_length=10000)
+    allowed_ids: list[str] | None = Field(default=None, max_length=10000)
 
     @field_validator('query')
     @classmethod
@@ -117,6 +118,9 @@ class PhraseEngine:
         from softmatcha.struct import Pattern
         from softmatcha_rs import get_match_range_rs
         with self.lock:
+            allowed = {doc.id for doc in request.documents} if request.allowed_ids is None else set(request.allowed_ids) & {doc.id for doc in request.documents}
+            if not allowed:
+                return {'results': [], 'windows': 0}
             self.load_model()
             self.prepare(request.documents)
             query_tokens = list(self.tokenizer(normalize(request.query)))
@@ -149,6 +153,8 @@ class PhraseEngine:
                         if document_index < 0 or token_position + len(candidate) > self.ends[document_index]:
                             continue
                         term_id = self.documents[document_index].id
+                        if term_id not in allowed:
+                            continue
                         value = float(score)
                         if value > found.get(term_id, {}).get('score', -1):
                             found[term_id] = {'id': term_id, 'score': value,
@@ -163,7 +169,7 @@ engine = PhraseEngine()
 
 @app.get('/health')
 def health():
-    return {'status': 'ok', 'engine': 'softmatcha2', 'revision': REVISION, 'model_loaded': engine.embedding is not None}
+    return {'status': 'ok', 'engine': 'softmatcha2', 'revision': REVISION, 'model_loaded': engine.embedding is not None, 'corpus_digest': engine.digest}
 
 
 @app.post('/search')

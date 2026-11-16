@@ -36,6 +36,24 @@ class TripleSearchTest extends TestCase
             ->assertJsonPath('data.0.selection_reasons.0', 'semantic_near_best');
     }
 
+
+    public function test_category_switch_shares_only_published_corpus_and_filters_results(): void
+    {
+        Term::whereIn('slug', ['cpu', 'cots'])->update(['status' => 'published', 'review_status' => 'approved']);
+        Http::fake(['*/search/triple' => Http::response([
+            'results' => [['id' => 'cpu', 'score' => .03], ['id' => 'cots', 'score' => .02]],
+            'engines' => [], 'degraded' => false,
+        ])]);
+        foreach (['cpu', 'cots'] as $slug) {
+            $term = Term::where('slug', $slug)->firstOrFail();
+            $this->postJson('/api/search', ['query' => '文章による質問', 'category' => $term->category])
+                ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.slug', $slug);
+        }
+        Http::assertSentCount(2);
+        Http::assertSent(fn ($request) => count($request['documents']) === 2 && $request['allowed_ids'] === ['cpu']);
+        Http::assertSent(fn ($request) => count($request['documents']) === 2 && $request['allowed_ids'] === ['cots']);
+    }
+
     private function response(bool $degraded = false): array
     {
         return ['results' => [
