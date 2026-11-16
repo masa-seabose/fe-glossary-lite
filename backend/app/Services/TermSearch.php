@@ -12,9 +12,9 @@ class TermSearch
     {
         $includeDrafts = $includeDrafts || config('search.include_drafts');
         $strategy = $strategy ?? app(SearchSettings::class)->strategy();
-        $terms = Term::query()->with(['relatedTerms' => fn ($q) => $q->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->orderBy('reading')])
-            ->when($category, fn ($q) => $q->where('category', $category))
+        $corpusTerms = Term::query()->with(['relatedTerms' => fn ($q) => $q->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->orderBy('reading')])
             ->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->get();
+        $terms = $corpusTerms->when($category, fn ($items) => $items->where('category', $category))->values();
         $normalize = fn (string $value) => mb_strtolower(mb_convert_kana(trim($value), 'asKV', 'UTF-8'));
         $needle = $normalize($query);
         $ranked = [];
@@ -43,14 +43,14 @@ class TermSearch
         $warning = null;
         $engines = [];
         $tripleComplete = false;
-        $documents = $terms->map(fn ($term) => [
+        $documents = $corpusTerms->map(fn ($term) => [
             'id' => $term->slug,
             'text' => implode(' ', [$term->name, $term->english, implode(' ', $term->aliases), $term->description, implode(' ', $term->keywords)]),
         ])->values()->all();
         $baseUrl = rtrim(config('search.semantic_url'), '/');
         if (!$exactMatches && $strategy === 'triple' && config('search.semantic_enabled') && $terms->isNotEmpty()) {
             try {
-                $response = Http::connectTimeout(2)->timeout(18)->post($baseUrl.'/search/triple', ['query' => $query, 'documents' => $documents])->throw()->json();
+                $response = Http::connectTimeout(2)->timeout(18)->post($baseUrl.'/search/triple', ['query' => $query, 'documents' => $documents, 'allowed_ids' => $terms->pluck('slug')->values()->all()])->throw()->json();
                 if (!is_array($response['results'] ?? null) || !is_array($response['engines'] ?? null)) {
                     throw new \UnexpectedValueException('Invalid triple search response');
                 }
@@ -77,7 +77,7 @@ class TermSearch
         }
         if (!$exactMatches && !$tripleComplete && config('search.semantic_enabled') && $terms->isNotEmpty()) {
             try {
-                $response = Http::connectTimeout(2)->timeout($strategy === 'triple' ? 5 : 20)->post($baseUrl.'/search', ['query' => $query, 'documents' => $documents])->throw()->json();
+                $response = Http::connectTimeout(2)->timeout($strategy === 'triple' ? 5 : 20)->post($baseUrl.'/search', ['query' => $query, 'documents' => $documents, 'allowed_ids' => $terms->pluck('slug')->values()->all()])->throw()->json();
                 if (!is_array($response['results'] ?? null)) {
                     throw new \UnexpectedValueException('Invalid semantic response');
                 }

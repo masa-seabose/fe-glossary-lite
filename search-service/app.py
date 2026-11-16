@@ -23,6 +23,7 @@ class Document(BaseModel):
 class SearchInput(BaseModel):
     query: str = Field(min_length=1, max_length=500)
     documents: list[Document] = Field(max_length=10000)
+    allowed_ids: list[str] | None = Field(default=None, max_length=10000)
 
     @field_validator("query")
     @classmethod
@@ -37,9 +38,10 @@ class SearchEngine:
         self.model = None
         self.digest = None
         self.vectors = None
+        self.document_vectors = {}
         self.lock = Lock()
 
-    def search(self, query, documents):
+    def search(self, query, documents, allowed_ids=None):
         with self.lock:
             if self.model is None:
                 # Never download models during a student request.
@@ -48,20 +50,26 @@ class SearchEngine:
                 from sentence_transformers import SentenceTransformer
                 self.model = SentenceTransformer(MODEL_PATH, device="cpu", local_files_only=True, tokenizer_kwargs={"fix_mistral_regex": True})
                 self.model.max_seq_length = 512
-            contents = [(doc.id, doc.text) for doc in documents]
-            digest = hashlib.sha256(json.dumps(contents, ensure_ascii=False).encode()).hexdigest()
-            if digest != self.digest:
+            # Retain each unchanged document across category and corpus changes.
+            keys = [(doc.id, hashlib.sha256(doc.text.encode()).hexdigest()) for doc in documents]
+            missing = [i for i, key in enumerate(keys) if key not in self.document_vectors]
+            if missing:
                 vectors = self.model.encode(
-                    ["検索文書: " + doc.text for doc in documents],
+                    ["検索文書: " + documents[i].text for i in missing],
                     normalize_embeddings=True, convert_to_numpy=True,
                 )
-                self.vectors = vectors
-                self.digest = digest
+                self.document_vectors.update((keys[i], vector) for i, vector in zip(missing, vectors))
+            self.document_vectors = {key: self.document_vectors[key] for key in keys}
+            allowed = None if allowed_ids is None else set(allowed_ids)
+            scoped = [(doc, key) for doc, key in zip(documents, keys) if allowed is None or doc.id in allowed]
+            if not scoped:
+                return []
+            vectors = np.stack([self.document_vectors[key] for _, key in scoped])
             query_vector = self.model.encode(
                 ["検索クエリ: " + query], normalize_embeddings=True, convert_to_numpy=True,
             )[0]
-            scores = self.vectors @ query_vector
-            return [{"id": documents[int(i)].id, "score": float(scores[i])}
+            scores = vectors @ query_vector
+            return [{"id": scoped[int(i)][0].id, "score": float(scores[i])}
                     for i in np.argsort(-scores)[:10]]
 
 
@@ -75,7 +83,7 @@ def triple_search(request: SearchInput):
         raise HTTPException(status_code=422, detail='Duplicate document IDs')
     if not request.documents:
         return {'results': [], 'engines': {}, 'warnings': [], 'strategy': 'triple', 'degraded': False}
-    return retrieve(request.query, request.documents, engine)
+    return retrieve(request.query, request.documents, engine, request.allowed_ids)
 
 
 @app.get("/health")
@@ -88,7 +96,7 @@ def search(request: SearchInput):
     if not request.documents:
         return {"results": []}
     try:
-        return {"results": engine.search(request.query, request.documents)}
+        return {"results": engine.search(request.query, request.documents, request.allowed_ids)}
     except Exception:
         logging.exception("Embedding search failed")
         raise HTTPException(status_code=503, detail="Embedding search unavailable; check local model setup")

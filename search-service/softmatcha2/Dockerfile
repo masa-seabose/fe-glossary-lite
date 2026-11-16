@@ -8,8 +8,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends build-essential
 ARG SOFTMATCHA_REV=b37e104741465a31425db5f07202d8065af7d571
 RUN git clone https://github.com/softmatcha/softmatcha2.git /opt/softmatcha2 \
     && git -C /opt/softmatcha2 checkout --detach ${SOFTMATCHA_REV}
+COPY patch_upstream.py /tmp/patch_upstream.py
+RUN python /tmp/patch_upstream.py
+ENV CARGO_BUILD_JOBS=1
 RUN pip install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-RUN pip install --no-cache-dir numpy==2.2.6 numba==0.61.2 transformers==4.48.3 sentencepiece protobuf pysimdjson tqdm psutil fastapi uvicorn maturin \
+RUN pip install --no-cache-dir numpy==2.2.6 numba==0.61.2 transformers==4.48.3 sentencepiece==0.2.3 protobuf==7.36.1 pysimdjson tqdm psutil fastapi uvicorn maturin \
     && pip install --no-cache-dir --no-deps /opt/softmatcha2 \
     && maturin build --release --manifest-path /opt/softmatcha2/rust/Cargo.toml --interpreter python --out /tmp/wheels \
     && pip install --no-cache-dir /tmp/wheels/*.whl
