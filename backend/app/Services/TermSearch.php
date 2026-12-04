@@ -100,7 +100,7 @@ class TermSearch
             }
         }
         $results = collect($ranked)->sortByDesc('rank')->when(!$tripleComplete, fn ($hits) => $hits->take(10))->values()->map(fn ($hit) => [
-            ...$hit['term']->only(['slug', 'name', 'reading', 'english', 'category', 'description', 'status']),
+            ...$hit['term']->only(['slug', 'name', 'reading', 'english', 'category', 'description', 'status', 'aliases', 'abbreviation_readings']),
             'match' => $hit['match'],
             'sources' => $hit['sources'] ?? [$hit['match']],
             'source_scores' => $hit['source_scores'] ?? [],

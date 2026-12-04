@@ -91,3 +91,33 @@
   .chat-app .empty-state { gap: 10px; padding: 8px 0; }
   .notebook-art { width: 90px; height: 78px; }
 }
+
+/* Keep classification above the title, with notation alongside it. */
+.chat-app .term-category { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.chat-app .term-title, .chat-app .detail-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+.chat-app .term-title h2, .chat-app .detail-title h3 { max-width: 100%; overflow-wrap: anywhere; }
+.chat-app .term-title .term-notation, .chat-app .detail-title .term-notation {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+}
+.chat-app .detail-heading { align-items: flex-start; }
+.chat-app .detail-title { flex: 1; }
+.chat-app .detail-heading > .icon-button { flex-shrink: 0; }
+
+/* Reduce the space before the first result and above term headings. */
+.chat-app .conversation { padding-top: 16px; }
+.chat-app .term-result { padding-top: 14px; }
+.chat-app .term-category { margin-bottom: 4px; }
+.chat-app .result-caption { margin-bottom: 10px; }
+@media (max-width: 700px) {
+  .chat-app .conversation { padding-top: 12px; }
+  .chat-app .term-result { padding-top: 10px; }
+}

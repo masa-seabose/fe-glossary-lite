@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import './glossary-pop.css'
+import TermNotation from './TermNotation.vue'
 import { filterIndexTerms, indexGroups, type IndexGroup } from './index-utils'
 
 interface Term {
   slug: string; name: string; reading: string; english: string; category: string;
   description: string; status: string; aliases?: string[]; related_terms?: Term[];
+  abbreviation_readings?: Record<string, string> | null;
   match?: 'exact' | 'keyword' | 'semantic'; related_terms_summary?: {slug: string; name: string}[];
 }
 interface Exchange {
@@ -178,8 +180,8 @@ onUnmounted(() => document.removeEventListener('pointerdown', closeOutside))
                   <template v-else>
                     <p class="result-caption">該当する用語 <span>{{ exchange.results.length }}件</span></p>
                     <div v-for="term in exchange.results" :key="term.slug" class="term-result">
-                      <div class="term-title"><h2>{{ term.name }}</h2><span class="category-tag">{{ term.category }}</span></div>
-                      <p class="english">{{ term.english }}</p>
+                      <p class="term-category"><span class="category-tag">{{ term.category }}</span></p>
+                      <div class="term-title"><h2>{{ term.name }}</h2><TermNotation :term="term" /></div>
                       <p class="term-description">{{ term.description }}</p>
                       <section v-if="term.related_terms_summary?.length" class="result-related" aria-label="関連用語">
                         <h3>関連用語</h3>
@@ -192,10 +194,9 @@ onUnmounted(() => document.removeEventListener('pointerdown', closeOutside))
                 <p v-if="exchange.detailLoading" class="muted" role="status">用語の詳細を取得しています…</p>
                 <p v-if="exchange.detailError" class="notice error" role="alert">{{ exchange.detailError }}</p>
                 <section v-for="(detail, detailIndex) in exchange.details" :id="`detail-${exchange.id}-${detail.id}`" :key="detail.id" class="term-detail" aria-label="用語詳細">
-                  <div class="detail-heading"><h3>{{ detail.term.name }}</h3><button class="icon-button" aria-label="用語詳細を閉じる" @click="exchange.details.splice(detailIndex, 1)">×</button></div>
-                  <p class="muted">{{ detail.term.reading }}<br>{{ detail.term.english }}</p>
+                  <p class="term-category"><span class="category-tag">{{ detail.term.category }}</span></p>
+                  <div class="detail-heading"><div class="detail-title"><h3>{{ detail.term.name }}</h3><TermNotation :term="detail.term" /></div><button class="icon-button" aria-label="用語詳細を閉じる" @click="exchange.details.splice(detailIndex, 1)">×</button></div>
                   <p>{{ detail.term.description }}</p>
-                  <p v-if="detail.term.aliases?.length" class="muted">別名：{{ detail.term.aliases.join('、') }}</p>
                   <h4>関連用語</h4>
                   <div class="related"><button v-for="term in detail.term.related_terms" :key="term.slug" :disabled="exchange.detailLoading" @click="showDetail(exchange, term.slug)">{{ term.name }} →</button><span v-if="!detail.term.related_terms?.length" class="muted">登録されていません。</span></div>
                 </section>
