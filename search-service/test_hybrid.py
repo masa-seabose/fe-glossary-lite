@@ -1,4 +1,5 @@
 import unittest
+from threading import Lock
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -50,13 +51,28 @@ class HybridTest(unittest.TestCase):
 
     def test_category_scope_is_sent_separately_from_shared_corpus(self):
         docs = [Document('a', 'risc'), Document('b', 'cisc')]
-        engine = SimpleNamespace(search=lambda *args: [{'id': 'a', 'score': .9}], model=SimpleNamespace(tokenizer=Tokenizer()))
+        engine = SimpleNamespace(lock=Lock(), search=lambda *args: [{'id': 'a', 'score': .9}], model=SimpleNamespace(tokenizer=Tokenizer()))
         response = httpx.Response(200, json={'results': [{'id': 'a', 'score': .9}, {'id': 'b', 'score': 1.}]}, request=httpx.Request('POST', 'http://test'))
         with patch('hybrid.httpx.post', return_value=response) as post:
             result = retrieve('risc', docs, engine, ['a'])
         self.assertEqual([h['id'] for h in result['results']], ['a'])
         self.assertEqual(len(post.call_args.kwargs['json']['documents']), 2)
         self.assertEqual(post.call_args.kwargs['json']['allowed_ids'], ['a'])
+
+    def test_bm25_tokenizes_under_the_shared_ruri_lock(self):
+        engine = SimpleNamespace(lock=Lock(), search=lambda *args: [{'id': 'a', 'score': .9}])
+
+        def tokenize(text):
+            self.assertTrue(engine.lock.locked())
+            return text.split()
+
+        engine.model = SimpleNamespace(tokenizer=SimpleNamespace(tokenize=tokenize))
+        response = httpx.Response(200, json={'results': []}, request=httpx.Request('POST', 'http://test'))
+        with patch('hybrid.httpx.post', return_value=response):
+            result = retrieve('risc', [Document('a', 'risc processor')], engine)
+
+        self.assertFalse(result['degraded'])
+        self.assertEqual(result['engines']['bm25'], {'status': 'ok', 'count': 1})
 
     def test_bm25_ranks_matching_documents_and_ignores_stop_words(self):
         documents = [Document('a', 'risc processor'), Document('b', 'cisc processor'), Document('c', 'other')]
@@ -72,7 +88,7 @@ class HybridTest(unittest.TestCase):
         self.assertLess(hits[0]['score'], .1)
 
     def test_unavailable_softmatcha_is_reported_and_does_not_claim_three_engines(self):
-        engine = SimpleNamespace(search=lambda *args: [{'id': 'a', 'score': .9}], model=SimpleNamespace(tokenizer=Tokenizer()))
+        engine = SimpleNamespace(lock=Lock(), search=lambda *args: [{'id': 'a', 'score': .9}], model=SimpleNamespace(tokenizer=Tokenizer()))
         with patch('hybrid.httpx.post', side_effect=httpx.ConnectError('offline')):
             response = retrieve('risc', [Document('a', 'risc')], engine)
         self.assertTrue(response['degraded'])
@@ -81,7 +97,7 @@ class HybridTest(unittest.TestCase):
         self.assertNotIn('softmatcha2', response['results'][0]['sources'])
 
     def test_out_of_scope_ids_from_sidecar_are_filtered(self):
-        engine = SimpleNamespace(search=lambda *args: [], model=SimpleNamespace(tokenizer=Tokenizer()))
+        engine = SimpleNamespace(lock=Lock(), search=lambda *args: [], model=SimpleNamespace(tokenizer=Tokenizer()))
         response = httpx.Response(200, json={'results': [{'id': 'hidden', 'score': 1.}]}, request=httpx.Request('POST', 'http://test'))
         with patch('hybrid.httpx.post', return_value=response):
             result = retrieve('missing', [Document('a', 'risc')], engine)

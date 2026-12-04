@@ -92,8 +92,10 @@ def retrieve(query, documents, ruri_engine, allowed_ids=None):
     try:
         rankings['ruri'] = [hit for hit in ruri_engine.search(query, documents, list(allowed)) if hit['score'] >= .82]
         engines['ruri'] = {'status': 'ok', 'count': len(rankings['ruri'])}
-        tokenizer = ruri_engine.model.tokenizer
-        rankings['bm25'] = bm25(query, scoped_documents, tokenizer)
+        # Encoding and BM25 tokenization mutate the same tokenizer state.
+        with ruri_engine.lock:
+            tokenizer = ruri_engine.model.tokenizer
+            rankings['bm25'] = bm25(query, scoped_documents, tokenizer)
         engines['bm25'] = {'status': 'ok', 'count': len(rankings['bm25'])}
     except Exception:
         # BM25's tokenizer uses the local Ruri vocabulary; report that dependency explicitly.
