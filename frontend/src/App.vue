@@ -142,15 +142,39 @@ function reset() {
   if (busy.value) return
   exchanges.value = []; query.value = ''; menuOpen.value = false; input.value?.focus()
 }
-onMounted(() => { void loadCategories(); document.addEventListener('pointerdown', closeOutside) })
-onUnmounted(() => document.removeEventListener('pointerdown', closeOutside))
+const adminPath = ref<string | null>(null)
+async function loadNavigation() {
+  adminPath.value = null
+  try {
+    const response = await fetch('/api/navigation', { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(5000) })
+    if (!response.ok) return
+    const { admin_path } = await response.json()
+    if (typeof admin_path === 'string' && /^\/manage-[a-f0-9]{32}$/.test(admin_path)) adminPath.value = admin_path
+  } catch {
+    // The public glossary remains available if the session cannot be checked.
+  }
+}
+
+onMounted(() => {
+  void loadCategories()
+  void loadNavigation()
+  window.addEventListener('pageshow', refreshRestoredNavigation)
+  document.addEventListener('pointerdown', closeOutside)
+})
+function refreshRestoredNavigation(event: PageTransitionEvent) {
+  if (event.persisted) void loadNavigation()
+}
+onUnmounted(() => {
+  window.removeEventListener('pageshow', refreshRestoredNavigation)
+  document.removeEventListener('pointerdown', closeOutside)
+})
 </script>
 
 <template>
   <div class="chat-app" :class="{'index-open': indexOpen}" @keydown.esc="indexOpen ? closeIndex() : menuOpen = false">
     <header class="app-header">
       <div class="brand"><span class="logo">FE</span><span>基本情報用語集</span></div>
-      <div class="header-actions"><a class="admin-link" href="/admin">管理</a><button ref="indexToggle" class="index-toggle" :aria-expanded="indexOpen" aria-controls="term-index" @click="toggleIndex">索引</button><button class="new-search" :disabled="busy || !exchanges.length" @click="reset">新しい検索</button></div>
+      <div class="header-actions"><a v-if="adminPath" class="admin-link" :href="adminPath">管理</a><button ref="indexToggle" class="index-toggle" :aria-expanded="indexOpen" aria-controls="term-index" @click="toggleIndex">索引</button><button class="new-search" :disabled="busy || !exchanges.length" @click="reset">新しい検索</button></div>
     </header>
 
     <aside v-if="indexOpen" id="term-index" ref="indexPanel" class="index-panel" aria-labelledby="index-title" @keydown="indexKeyboard">

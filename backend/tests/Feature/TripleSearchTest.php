@@ -75,10 +75,10 @@ class TripleSearchTest extends TestCase
 
     public function test_private_comparison_requires_admin_and_can_evaluate_drafts(): void
     {
-        $this->postJson('/api/admin/search-comparison', ['query' => '一時記憶場所'])->assertUnauthorized();
+        $this->postJson('/api/manage-0123456789abcdef0123456789abcdef/search-comparison', ['query' => '一時記憶場所'])->assertUnauthorized();
         $admin = User::forceCreate(['name' => '管理者', 'email' => 'experiment@example.test', 'password' => 'TestPassword1234', 'is_admin' => true]);
         Http::fake(['*/search/triple' => Http::response($this->response()), '*/search' => Http::response(['results' => [['id' => 'register', 'score' => .9]]])]);
-        $this->actingAs($admin)->postJson('/api/admin/search-comparison', ['query' => '一時記憶場所'])->assertOk()
+        $this->actingAs($admin)->postJson('/api/manage-0123456789abcdef0123456789abcdef/search-comparison', ['query' => '一時記憶場所'])->assertOk()
             ->assertJsonPath('baseline.data.0.slug', 'register')->assertJsonPath('triple.data.0.slug', 'register');
         $this->postJson('/api/search', ['query' => '一時記憶場所'])->assertJsonCount(0, 'data');
     }

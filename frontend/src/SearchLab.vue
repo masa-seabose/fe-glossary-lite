@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-const props = defineProps<{csrfToken: string; categories: string[]}>()
+const props = defineProps<{apiBase: string; csrfToken: string; categories: string[]}>()
 const emit = defineEmits<{select: [slug: string]; sessionExpired: []}>()
 interface Hit {slug: string; name: string; description: string; match: string; sources: string[]; source_scores: Record<string, number>}
 interface Result {mode: string; warning: string | null; data: Hit[]; engines: Record<string, {status: string; count?: number}>}
@@ -14,7 +14,7 @@ async function compare() {
   if (busy.value || !query.value.trim()) return
   busy.value = true; error.value = ''; comparison.value = null
   try {
-    const response = await fetch('/api/admin/search-comparison', {method: 'POST', credentials: 'same-origin', signal: AbortSignal.timeout(60000), headers: {Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': props.csrfToken}, body: JSON.stringify({query: query.value.trim(), category: category.value || null})})
+    const response = await fetch(`${props.apiBase}/search-comparison`, {method: 'POST', credentials: 'same-origin', signal: AbortSignal.timeout(60000), headers: {Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': props.csrfToken}, body: JSON.stringify({query: query.value.trim(), category: category.value || null})})
     const data = await response.json()
     if (response.status === 401) emit('sessionExpired')
     if (!response.ok) throw new Error(data.message || '比較できませんでした。サービスの起動状態を確認してください。')

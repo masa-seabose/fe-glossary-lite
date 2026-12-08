@@ -40,7 +40,9 @@ class CreateAdmin extends Command
                 $this->error('認証情報ファイルが既に存在するか、作成できません。上書きしませんでした。');
                 return self::FAILURE;
             }
-            fwrite($handle, "URL: http://127.0.0.1:5173/admin\nEmail: $email\nPassword: $password\n\nログイン後にパスワードを変更し、このファイルを削除してください。\n");
+            $slug = config('admin.slug');
+            $url = $slug ? rtrim(config('app.url'), '/').'/'.$slug : 'GLOSSARY_ADMIN_SLUG を設定してください';
+            fwrite($handle, "URL: $url\nEmail: $email\nPassword: $password\n\nログイン後にパスワードを変更し、このファイルを削除してください。\n");
             fclose($handle);
         }
         User::forceCreate(['name' => '管理者', 'email' => $email, 'password' => $password, 'is_admin' => true]);

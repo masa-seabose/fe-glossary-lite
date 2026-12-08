@@ -1,6 +1,6 @@
 # 用語管理画面
 
-管理画面：http://127.0.0.1:5173/admin
+管理画面のパスは、サーバごとに Laravel の `.env` の `GLOSSARY_ADMIN_SLUG` で設定します。`manage-` に続けて、小文字の16進数32桁を指定します。`php -r 'echo "manage-".bin2hex(random_bytes(16)).PHP_EOL;'` で値を生成できます。設定後、設定キャッシュとルートキャッシュを更新し、フロントエンドを再ビルドします。ローカルの Vite では `http://127.0.0.1:5173/<設定した値>` がログインURLです。
 
 用語帳のヘッダーにある「管理」から開けます。管理画面と管理APIの操作には、管理者アカウントでのログインが必要です。学生の利用資格を確認するログイン機能とは別です。
 
@@ -51,19 +51,19 @@ php artisan app:create-admin editor@example.test
 
 Laravelのセッション認証を使用します。管理用エンドポイントはwebミドルウェア配下に置き、CSRFトークンを必要とします。ログイン時にセッションを再生成し、ログアウト時に無効化します。ログイン試行は1分間5回までです。ブラウザーのlocalStorageへ認証トークンを保存しません。
 
-`GET /api/admin/session` でログイン状態とCSRFトークンを取得し、書込みリクエストの `X-CSRF-TOKEN` に指定します。用語管理APIはログインと管理者権限の両方を検証します。
+`GET /api/{管理画面パス}/session` でログイン状態とCSRFトークンを取得し、書込みリクエストの `X-CSRF-TOKEN` に指定します。用語管理APIはログインと管理者権限の両方を検証します。
 
 | メソッド | パス | 内容 |
 |---|---|---|
-| GET | /api/admin/session | セッション確認・CSRF取得 |
-| POST | /api/admin/login | 管理者ログイン |
-| POST | /api/admin/logout | ログアウト |
-| PUT | /api/admin/password | 現在のパスワードを確認して変更 |
-| GET | /api/admin/terms | 状態・名前で検索した一覧、30件単位 |
-| GET | /api/admin/term-options | 関連用語選択用の候補 |
-| GET | /api/admin/terms/{slug} | 編集用の詳細 |
-| POST | /api/admin/terms | 新規登録 |
-| PUT | /api/admin/terms/{slug} | 更新。expected_updated_atによる競合検証あり |
+| GET | /api/{管理画面パス}/session | セッション確認・CSRF取得 |
+| POST | /api/{管理画面パス}/login | 管理者ログイン |
+| POST | /api/{管理画面パス}/logout | ログアウト |
+| PUT | /api/{管理画面パス}/password | 現在のパスワードを確認して変更 |
+| GET | /api/{管理画面パス}/terms | 状態・名前で検索した一覧、30件単位 |
+| GET | /api/{管理画面パス}/term-options | 関連用語選択用の候補 |
+| GET | /api/{管理画面パス}/terms/{slug} | 編集用の詳細 |
+| POST | /api/{管理画面パス}/terms | 新規登録 |
+| PUT | /api/{管理画面パス}/terms/{slug} | 更新。expected_updated_atによる競合検証あり |
 
 今回の動作確認：自動テスト18件、フロントの型チェック・ビルド成功。ローカルHTTPでログイン・46語の管理一覧・ログアウト・ログアウト後の401を確認しました。ブラウザー操作による外観確認は未実施です。
 
@@ -75,4 +75,4 @@ Laravelのセッション認証を使用します。管理用エンドポイン�
 
 初回保存前だけ、環境ファイルのSEARCH_STRATEGYを初期値として使います。保存後はDBの設定を優先するため、起動スクリプトや環境ファイルを変更しても保存した選択は上書きされません。
 
-管理用APIはGET/PUT /api/admin/search-settingsです。ログインと管理者権限を必須とし、PUTにはCSRFトークンが必要です。
+管理用APIはGET/PUT /api/{管理画面パス}/search-settingsです。ログインと管理者権限を必須とし、PUTにはCSRFトークンが必要です。

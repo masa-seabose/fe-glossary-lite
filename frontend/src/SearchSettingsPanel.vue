@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-const props = defineProps<{csrfToken: string}>()
+const props = defineProps<{apiBase: string; csrfToken: string}>()
 const emit = defineEmits<{sessionExpired: []}>()
 interface Settings {strategy: 'baseline' | 'triple'; saved: boolean; updated_at: string | null}
 const selected = ref<'baseline' | 'triple'>('baseline')
@@ -11,7 +11,7 @@ const error = ref('')
 const notice = ref('')
 const names = {baseline: '従来方式', triple: '3方式統合'}
 async function request(method = 'GET') {
-  const response = await fetch('/api/admin/search-settings', {method, credentials: 'same-origin', signal: AbortSignal.timeout(10000), headers: {Accept: 'application/json', ...(method === 'PUT' ? {'Content-Type': 'application/json', 'X-CSRF-TOKEN': props.csrfToken} : {})}, body: method === 'PUT' ? JSON.stringify({strategy: selected.value}) : undefined})
+  const response = await fetch(`${props.apiBase}/search-settings`, {method, credentials: 'same-origin', signal: AbortSignal.timeout(10000), headers: {Accept: 'application/json', ...(method === 'PUT' ? {'Content-Type': 'application/json', 'X-CSRF-TOKEN': props.csrfToken} : {})}, body: method === 'PUT' ? JSON.stringify({strategy: selected.value}) : undefined})
   const payload = await response.json()
   if (response.status === 401) emit('sessionExpired')
   if (!response.ok) throw new Error(response.status === 419 ? 'ログイン情報の有効期限が切れました。再読み込みしてください。' : payload.message || '設定を保存できませんでした。')
