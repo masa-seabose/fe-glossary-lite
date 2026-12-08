@@ -173,7 +173,7 @@ onUnmounted(() => {
 <template>
   <div class="chat-app" :class="{'index-open': indexOpen}" @keydown.esc="indexOpen ? closeIndex() : menuOpen = false">
     <header class="app-header">
-      <div class="brand"><span class="logo">FE</span><span>基本情報用語集</span></div>
+      <div class="brand"><span class="wenet-logo"><img src="/wenet-logo.webp" width="440" height="120" alt="株式会社ウイネット"></span><span>FE用語集</span></div>
       <div class="header-actions"><a v-if="adminPath" class="admin-link" :href="adminPath">管理</a><button ref="indexToggle" class="index-toggle" :aria-expanded="indexOpen" aria-controls="term-index" @click="toggleIndex">索引</button><button class="new-search" :disabled="busy || !exchanges.length" @click="reset">新しい検索</button></div>
     </header>
 

@@ -12,8 +12,33 @@
   outline: 3px solid var(--blue); outline-offset: 4px;
 }
 .chat-app .app-header { background: var(--paper); border-bottom: 2px solid var(--ink); padding: 16px 28px; }
-.chat-app .brand { font-weight: 800; letter-spacing: .03em; }
-.chat-app .logo { background: #ffd667; color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-5deg); font-weight: 900; }
+.chat-app .brand {
+  font-family: "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+.chat-app .brand > span:last-child { color: #000; font-weight: 700; }
+/* Crop the supplied wordmark to its artwork, and show only the emblem on narrow screens. */
+.chat-app .wenet-logo {
+  position: relative;
+  flex: none;
+  width: 125px;
+  height: 32px;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.chat-app .wenet-logo img {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 160px;
+  max-width: none;
+  height: auto;
+}
+@media (max-width: 700px) {
+  .chat-app .wenet-logo { width: 37px; height: 28px; }
+  .chat-app .wenet-logo img { top: -5px; width: 140px; }
+}
 .chat-app .header-actions { gap: 12px; }
 .chat-app .admin-link { color: #536078; }
 .chat-app .index-toggle, .chat-app .new-search { border: 1.5px solid var(--ink); border-radius: 7px; padding: 7px 15px; font-weight: 700; background: white; color: var(--ink); }

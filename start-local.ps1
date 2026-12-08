@@ -73,6 +73,6 @@ if (-not (Test-Port 5173)) {
 }
 Wait-Endpoint 'http://127.0.0.1:5173/'
 $frontendPage = Invoke-WebRequest -Uri 'http://127.0.0.1:5173/' -UseBasicParsing -TimeoutSec 5
-if ($frontendPage.Content -notmatch '基本情報用語集') { throw '5173番ポートは別のサービスが利用しています。' }
+if ($frontendPage.Content -notmatch 'FE用語集') { throw '5173番ポートは別のサービスが利用しています。' }
 Write-Output '起動しました: http://127.0.0.1:5173'
 Write-Output '各サービスはバックグラウンドで起動しています。ログは.localフォルダーにあります。'
