@@ -256,6 +256,7 @@ onUnmounted(() => {
         </div>
       </form>
 
+      <p class="site-copyright"><small>© 2026 株式会社ウイネット</small></p>
     </footer>
   </div>
 </template>

@@ -134,3 +134,10 @@
   .chat-app .conversation { padding-top: 12px; }
   .chat-app .term-result { padding-top: 10px; }
 }
+
+.chat-app .site-copyright {
+  margin: 5px 0 0;
+  text-align: center;
+  color: #59667a;
+  font-size: 12px;
+}
