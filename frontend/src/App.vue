@@ -22,6 +22,9 @@ const categoryLoading = ref(false)
 const menuOpen = ref(false)
 const menuHost = ref<HTMLElement | null>(null)
 const transcript = ref<HTMLElement | null>(null)
+const conversation = ref<HTMLElement | null>(null)
+const hasMoreBelow = ref(false)
+let resultResizeObserver: ResizeObserver | undefined
 const input = ref<HTMLTextAreaElement | null>(null)
 const exchanges = ref<Exchange[]>([])
 const busy = ref(false)
@@ -49,9 +52,28 @@ async function api<T>(path: string, options?: RequestInit): Promise<T> {
     throw error
   }
 }
-async function scrollToEnd() {
+function updateScrollHint() {
+  const area = transcript.value
+  hasMoreBelow.value = !!area && area.scrollHeight - area.scrollTop - area.clientHeight > 2
+}
+
+function scrollToResult(target: HTMLElement, offset = 0) {
+  const area = transcript.value
+  if (!area) return
+  const top = area.scrollTop + target.getBoundingClientRect().top - area.getBoundingClientRect().top - offset
+  area.scrollTo({ top, behavior: 'instant' })
+  updateScrollHint()
+}
+
+async function scrollToQuestion(exchange: Exchange) {
   await nextTick()
-  transcript.value?.scrollTo({ top: transcript.value.scrollHeight, behavior: 'smooth' })
+  const article = document.getElementById(`exchange-${exchange.id}`)
+  if (article) scrollToResult(article)
+}
+
+function scrollToMoreResults() {
+  const area = transcript.value
+  if (area) area.scrollBy({ top: area.clientHeight * 0.55 })
 }
 async function search(text = query.value, field = category.value) {
   if (busy.value || !text.trim()) return
@@ -60,7 +82,7 @@ async function search(text = query.value, field = category.value) {
   menuOpen.value = false
   exchanges.value.push({id: ++sequence, query: text.trim(), category: field, loading: true, error: '', warning: '', results: [], details: [], detailLoading: false, detailError: ''})
   const exchange = exchanges.value[exchanges.value.length - 1]!
-  void scrollToEnd()
+  void scrollToQuestion(exchange)
   try {
     const response = await api<{data: Term[]; warning: string | null}>('/search', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: exchange.query, category: field || null})})
     exchange.results = response.data.map(term => ({...term, related_terms_summary: term.related_terms?.map(related => ({slug: related.slug, name: related.name}))}))
@@ -68,8 +90,8 @@ async function search(text = query.value, field = category.value) {
   } catch (e) { exchange.error = e instanceof Error ? e.message : '検索できませんでした。' }
   finally {
     exchange.loading = false; busy.value = false
-    await scrollToEnd()
-    input.value?.focus()
+    await scrollToQuestion(exchange)
+    input.value?.focus({ preventScroll: true })
   }
 }
 async function showDetail(exchange: Exchange, slug: string) {
@@ -80,7 +102,9 @@ async function showDetail(exchange: Exchange, slug: string) {
     const detailId = ++detailSequence
     exchange.details.push({id: detailId, term})
     await nextTick()
-    document.getElementById(`detail-${exchange.id}-${detailId}`)?.scrollIntoView({behavior: 'smooth', block: 'start'})
+    const detail = document.getElementById(`detail-${exchange.id}-${detailId}`)
+    const questionHeight = document.getElementById(`exchange-${exchange.id}`)?.querySelector('.question-header')?.getBoundingClientRect().height ?? 0
+    if (detail) scrollToResult(detail, questionHeight + 8)
   }
   catch (e) { exchange.detailError = e instanceof Error ? e.message : '用語を取得できませんでした。' }
   finally { exchange.detailLoading = false }
@@ -114,12 +138,12 @@ async function openIndexedTerm(item: Term) {
   indexOpen.value = false
   exchanges.value.push({id: ++sequence, query: item.name, category: item.category, loading: true, error: '', warning: '', results: [], details: [], detailLoading: false, detailError: ''})
   const exchange = exchanges.value[exchanges.value.length - 1]!
-  void scrollToEnd()
+  void scrollToQuestion(exchange)
   try {
     const term = (await api<{data: Term}>(`/terms/${encodeURIComponent(item.slug)}`)).data
     exchange.results = [{...term, related_terms_summary: term.related_terms?.map(related => ({slug: related.slug, name: related.name}))}]
   } catch (e) { exchange.error = e instanceof Error ? e.message : '用語を取得できませんでした。' }
-  finally { exchange.loading = false; busy.value = false; await scrollToEnd(); input.value?.focus() }
+  finally { exchange.loading = false; busy.value = false; await scrollToQuestion(exchange); input.value?.focus({ preventScroll: true }) }
 }
 async function loadCategories() {
   categoryLoading.value = true; categoryError.value = ''
@@ -128,7 +152,7 @@ async function loadCategories() {
   finally { categoryLoading.value = false }
 }
 function selectCategory(value: string) {
-  category.value = value; menuOpen.value = false; input.value?.focus()
+  category.value = value; menuOpen.value = false; input.value?.focus({ preventScroll: true })
 }
 function closeOutside(event: PointerEvent) {
   if (!menuHost.value?.contains(event.target as Node)) menuOpen.value = false
@@ -140,7 +164,7 @@ function keydown(event: KeyboardEvent) {
 }
 function reset() {
   if (busy.value) return
-  exchanges.value = []; query.value = ''; menuOpen.value = false; input.value?.focus()
+  exchanges.value = []; query.value = ''; menuOpen.value = false; input.value?.focus({ preventScroll: true })
 }
 const adminPath = ref<string | null>(null)
 async function loadNavigation() {
@@ -156,6 +180,9 @@ async function loadNavigation() {
 }
 
 onMounted(() => {
+  resultResizeObserver = new ResizeObserver(updateScrollHint)
+  if (transcript.value) resultResizeObserver.observe(transcript.value)
+  if (conversation.value) resultResizeObserver.observe(conversation.value)
   void loadCategories()
   void loadNavigation()
   window.addEventListener('pageshow', refreshRestoredNavigation)
@@ -165,6 +192,7 @@ function refreshRestoredNavigation(event: PageTransitionEvent) {
   if (event.persisted) void loadNavigation()
 }
 onUnmounted(() => {
+  resultResizeObserver?.disconnect()
   window.removeEventListener('pageshow', refreshRestoredNavigation)
   document.removeEventListener('pointerdown', closeOutside)
 })
@@ -187,11 +215,11 @@ onUnmounted(() => {
       <template v-else><p class="index-count" role="status">{{ indexedTerms.length }}件</p><nav class="index-terms" aria-label="索引の用語一覧"><button v-for="term in indexedTerms" :key="term.slug" :disabled="busy" @click="openIndexedTerm(term)"><span>{{ term.name }}</span><span aria-hidden="true">↗</span></button><p v-if="!indexedTerms.length" class="index-status">該当する用語はありません。</p></nav></template>
     </aside>
 
-    <main ref="transcript" class="transcript" aria-label="検索履歴" :aria-busy="busy">
-      <div class="conversation">
+    <main ref="transcript" class="transcript" @scroll.passive="updateScrollHint" aria-label="検索履歴" :aria-busy="busy">
+      <div ref="conversation" class="conversation">
         <div v-if="!exchanges.length" class="empty-state"><svg class="notebook-art" viewBox="0 0 164 144" fill="none" aria-hidden="true"><path d="M130 13v18M121 22h18" stroke="#2955ce" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="110" r="6" fill="#ff927e" stroke="#24334b" stroke-width="2"/><rect x="42" y="26" width="91" height="108" rx="8" transform="rotate(9 42 26)" fill="#8fd3bf" stroke="#24334b" stroke-width="2.5"/><rect x="28" y="19" width="91" height="108" rx="8" transform="rotate(-7 28 19)" fill="#ffd667" stroke="#24334b" stroke-width="2.5"/><path d="M44 19L56 124" stroke="#24334b" stroke-width="2"/><path d="M33 37l13-2M35 55l13-2M37 73l13-2M39 91l13-2M41 109l13-2" stroke="#24334b" stroke-width="3" stroke-linecap="round"/><rect x="57" y="38" width="47" height="39" rx="4" transform="rotate(-7 57 38)" fill="#fffdf7" stroke="#24334b" stroke-width="2"/><text x="68" y="64" transform="rotate(-7 68 64)" fill="#24334b" font-size="22" font-family="sans-serif" font-weight="800">FE</text><path d="M65 92l37-5M67 102l25-3" stroke="#24334b" stroke-width="2.5" stroke-linecap="round"/><path d="M127 91l7 12 14 3-10 10 1 14-12-7-13 5 3-14-8-11 14-1z" fill="#ff927e" stroke="#24334b" stroke-width="2" stroke-linejoin="round"/></svg><h1>調べたい用語は何ですか？</h1></div>
-        <article v-for="exchange in exchanges" :key="exchange.id" class="exchange">
-          <div class="question"><span class="sr-only">あなたの検索：</span><p>{{ exchange.query }}</p><span v-if="exchange.category" class="question-category">{{ exchange.category }}</span></div>
+        <article v-for="exchange in exchanges" :id="`exchange-${exchange.id}`" :key="exchange.id" class="exchange">
+          <div class="question-header"><div class="question"><span class="sr-only">あなたの検索：</span><p>{{ exchange.query }}</p><span v-if="exchange.category" class="question-category">{{ exchange.category }}</span></div></div>
           <section class="answer" aria-label="用語集の検索結果">
             <span class="answer-avatar" aria-hidden="true">FE</span>
             <div class="answer-body">
@@ -232,6 +260,9 @@ onUnmounted(() => {
     </main>
 
     <footer class="composer-dock">
+      <button v-if="exchanges.length && hasMoreBelow" type="button" class="more-results" @click="scrollToMoreResults">
+        <span aria-hidden="true">↓</span> 下に続きがあります
+      </button>
       <p class="composer-note">登録済みの解説を表示します。解説は校閲前の原稿です。</p>
       <form class="composer" @submit.prevent="search()">
         <label for="query" class="sr-only">用語名・質問文</label>

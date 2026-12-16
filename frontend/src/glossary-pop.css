@@ -141,3 +141,37 @@
   color: #59667a;
   font-size: 12px;
 }
+
+.chat-app .question-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flow-root;
+  padding: 6px 4px 8px;
+  margin-bottom: 12px;
+  background: #faf6ec;
+}
+
+.chat-app .question-header .question {
+  margin-bottom: 0;
+  max-height: 28dvh;
+  overflow-y: auto;
+}
+
+.chat-app .composer-dock { position: relative; }
+
+.chat-app .more-results {
+  position: absolute;
+  bottom: 100%;
+  inset-inline-end: max(16px, calc((100% - 880px) / 2));
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px #24334b24;
+}
