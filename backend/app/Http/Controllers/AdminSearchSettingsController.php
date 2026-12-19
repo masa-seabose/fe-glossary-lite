@@ -15,7 +15,7 @@ class AdminSearchSettingsController extends Controller
 
     public function update(Request $request, SearchSettings $settings)
     {
-        $input = $request->validate(['strategy' => ['required', Rule::in(['baseline', 'triple'])]]);
-        return response()->json(['data' => $settings->save($input['strategy'], $request->user()->id)]);
+        $input = $request->validate(['strategy' => ['required', Rule::in(['baseline', 'triple'])], 'timeout_seconds' => ['sometimes', 'required', 'integer', 'min:5', 'max:45']]);
+        return response()->json(['data' => $settings->save($input['strategy'], $request->user()->id, isset($input['timeout_seconds']) ? (int) $input['timeout_seconds'] : null)]);
     }
 }

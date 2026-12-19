@@ -11,7 +11,9 @@ class TermSearch
     public function search(string $query, ?string $category = null, ?string $strategy = null, bool $includeDrafts = false): array
     {
         $includeDrafts = $includeDrafts || config('search.include_drafts');
-        $strategy = $strategy ?? app(SearchSettings::class)->strategy();
+        $settings = app(SearchSettings::class);
+        $strategy = $strategy ?? $settings->strategy();
+        $timeout = $settings->timeout();
         $corpusTerms = Term::query()->with(['relatedTerms' => fn ($q) => $q->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->orderBy('reading')])
             ->when(!$includeDrafts, fn ($q) => $q->where('status', 'published'))->get();
         $terms = $corpusTerms->when($category, fn ($items) => $items->where('category', $category))->values();
@@ -50,7 +52,7 @@ class TermSearch
         $baseUrl = rtrim(config('search.semantic_url'), '/');
         if (!$exactMatches && $strategy === 'triple' && config('search.semantic_enabled') && $terms->isNotEmpty()) {
             try {
-                $response = Http::connectTimeout(2)->timeout(18)->post($baseUrl.'/search/triple', ['query' => $query, 'documents' => $documents, 'allowed_ids' => $terms->pluck('slug')->values()->all()])->throw()->json();
+                $response = Http::connectTimeout(2)->timeout($timeout)->post($baseUrl.'/search/triple', ['query' => $query, 'documents' => $documents, 'allowed_ids' => $terms->pluck('slug')->values()->all()])->throw()->json();
                 if (!is_array($response['results'] ?? null) || !is_array($response['engines'] ?? null)) {
                     throw new \UnexpectedValueException('Invalid triple search response');
                 }
@@ -77,7 +79,7 @@ class TermSearch
         }
         if (!$exactMatches && !$tripleComplete && config('search.semantic_enabled') && $terms->isNotEmpty()) {
             try {
-                $response = Http::connectTimeout(2)->timeout($strategy === 'triple' ? 5 : 20)->post($baseUrl.'/search', ['query' => $query, 'documents' => $documents, 'allowed_ids' => $terms->pluck('slug')->values()->all()])->throw()->json();
+                $response = Http::connectTimeout(2)->timeout($strategy === 'triple' ? 5 : $timeout)->post($baseUrl.'/search', ['query' => $query, 'documents' => $documents, 'allowed_ids' => $terms->pluck('slug')->values()->all()])->throw()->json();
                 if (!is_array($response['results'] ?? null)) {
                     throw new \UnexpectedValueException('Invalid semantic response');
                 }

@@ -44,7 +44,7 @@ let detailSequence = 0
 
 async function api<T>(path: string, options?: RequestInit): Promise<T> {
   try {
-    const response = await fetch(`/api${path}`, { ...options, headers: { Accept: 'application/json', ...options?.headers }, signal: AbortSignal.timeout(25000) })
+    const response = await fetch(`/api${path}`, { ...options, headers: { Accept: 'application/json', ...options?.headers }, signal: AbortSignal.timeout(path === '/search' ? 55000 : 25000) })
     if (!response.ok) throw new Error(response.status === 422 ? '入力内容を確認してください。質問は500文字以内です。' : 'データを取得できませんでした。時間をおいて再度お試しください。')
     return await response.json() as T
   } catch (error) {

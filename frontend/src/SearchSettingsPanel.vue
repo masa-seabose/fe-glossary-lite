@@ -2,8 +2,9 @@
 import { onMounted, ref } from 'vue'
 const props = defineProps<{apiBase: string; csrfToken: string}>()
 const emit = defineEmits<{sessionExpired: []}>()
-interface Settings {strategy: 'baseline' | 'triple'; saved: boolean; updated_at: string | null}
+interface Settings {strategy: 'baseline' | 'triple'; timeout_seconds: number; saved: boolean; updated_at: string | null}
 const selected = ref<'baseline' | 'triple'>('baseline')
+const timeout = ref<number | string>('')
 const current = ref<Settings | null>(null)
 const loading = ref(false)
 const saving = ref(false)
@@ -11,12 +12,13 @@ const error = ref('')
 const notice = ref('')
 const names = {baseline: '従来方式', triple: '3方式統合'}
 async function request(method = 'GET') {
-  const response = await fetch(`${props.apiBase}/search-settings`, {method, credentials: 'same-origin', signal: AbortSignal.timeout(10000), headers: {Accept: 'application/json', ...(method === 'PUT' ? {'Content-Type': 'application/json', 'X-CSRF-TOKEN': props.csrfToken} : {})}, body: method === 'PUT' ? JSON.stringify({strategy: selected.value}) : undefined})
+  const response = await fetch(`${props.apiBase}/search-settings`, {method, credentials: 'same-origin', signal: AbortSignal.timeout(10000), headers: {Accept: 'application/json', ...(method === 'PUT' ? {'Content-Type': 'application/json', 'X-CSRF-TOKEN': props.csrfToken} : {})}, body: method === 'PUT' ? JSON.stringify({strategy: selected.value, timeout_seconds: timeout.value}) : undefined})
   const payload = await response.json()
   if (response.status === 401) emit('sessionExpired')
   if (!response.ok) throw new Error(response.status === 419 ? 'ログイン情報の有効期限が切れました。再読み込みしてください。' : payload.message || '設定を保存できませんでした。')
   current.value = payload.data
   selected.value = payload.data.strategy
+  timeout.value = payload.data.timeout_seconds
 }
 async function load() {
   loading.value = true; error.value = ''
@@ -45,8 +47,12 @@ onMounted(load)
         <label class="strategy-option"><input v-model="selected" type="radio" name="strategy" value="baseline"><span><strong>{{ names.baseline }}</strong><small>用語の一致と、文章全体の意味の近さで探します。</small></span></label>
         <label class="strategy-option"><input v-model="selected" type="radio" name="strategy" value="triple"><span><strong>{{ names.triple }}</strong><small>意味・単語の一致・フレーズの近さを組み合わせ、順位を統合します。</small></span></label>
       </fieldset>
+      <label>意味検索の待ち時間（秒）
+        <input v-model.number="timeout" type="number" min="5" max="45" step="1" required :disabled="saving">
+      </label>
+      <p class="admin-help">5〜45秒で設定できます。3方式統合に失敗した場合、Ruri単独で最大5秒追加で待ちます。</p>
       <p class="admin-help">現在：{{ names[current.strategy] }}<br>3方式統合にはSoftMatcha 2サービスの起動が必要です。設定の保存だけではサービスを導入・起動しません。停止時は利用可能な方式へ切り替え、検索画面に通知します。</p>
-      <button class="admin-primary" :disabled="saving || (selected === current.strategy && current.saved)">{{ saving ? '保存中…' : '検索設定を保存' }}</button>
+      <button class="admin-primary" :disabled="saving || (selected === current.strategy && timeout === current.timeout_seconds && current.saved)">{{ saving ? '保存中…' : '検索設定を保存' }}</button>
     </form>
   </section>
 </template>
